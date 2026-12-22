@@ -1,40 +1,53 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Harsh Jethwa — 2nd-year Computer Engineering student at Parul University. I build Java & Python apps, web projects, and UI/UX prototypes. Seeking web development internships.">
-    <meta name="keywords" content="Harsh Jethwa, Computer Engineering, Web Developer, Java, Python, Portfolio">
+
+    <title>Harsh Jethwa | Computer Engineering Student & Full-Stack Developer</title>
+
+    <meta name="description" content="Harsh Jethwa is a third-year Computer Engineering student at Parul University, focused on Java, DSA, React, Node.js, and full-stack development. Explore his projects, skills, achievements, and resume.">
+
     <meta name="author" content="Harsh Jethwa">
-    <meta name="google-site-verification" content="AurlkrTFsf2efAkE2zlUAyJZlD7ACdPevv9CZ20qV7w" />
-    <!-- Open Graph / Facebook -->
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://jethwa76.github.io/portfolio/">
+
+    <!-- Google Search Console Verification -->
+    <meta name="google-site-verification" content="YOUR_EXISTING_VERIFICATION_CODE">
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Harsh Jethwa — Computer Engineering Student & Web Developer">
-    <meta property="og:description" content="2nd-year Computer Engineering student building Java & Python apps, web projects, and UI/UX prototypes.">
-    <meta property="og:image" content="assets/og-image.jpg">
-    
+    <meta property="og:title" content="Harsh Jethwa | Full-Stack Developer Portfolio">
+    <meta property="og:description" content="Explore Harsh Jethwa's software projects, Java skills, DSA experience, and full-stack development work.">
+    <meta property="og:url" content="https://jethwa76.github.io/portfolio/">
+    <meta property="og:image" content="https://jethwa76.github.io/portfolio/about.jpg">
+
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:title" content="Harsh Jethwa — Computer Engineering Student & Web Developer">
-    <meta property="twitter:description" content="2nd-year Computer Engineering student building Java & Python apps, web projects, and UI/UX prototypes.">
-    
-    <title>Harsh Jethwa — Computer Engineering Student & Web Developer</title>
-    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Harsh Jethwa | Full-Stack Developer Portfolio">
+    <meta name="twitter:description" content="Explore my projects, technical skills, and achievements.">
+    <meta name="twitter:image" content="https://jethwa76.github.io/portfolio/about.jpg">
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Icons -->
+
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <!-- Stylesheet -->
     <link rel="stylesheet" href="styles.css">
-    
+
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/favicon.png">
 </head>
+
 <body>
+
     <!-- Animated Background -->
     <div class="animated-bg"></div>
 
@@ -42,16 +55,23 @@
     <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
         <div class="container">
             <div class="nav-content">
+
                 <a href="#home" class="logo" aria-label="Harsh Jethwa - Home">
-                    <span class="logo-text">DESIGN - DEVLOP - DEPLOY</span>
+                    <span class="logo-text">DESIGN · DEVELOP · DEPLOY</span>
                 </a>
-                
-                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+
+                <button
+                    class="mobile-toggle"
+                    id="mobileToggle"
+                    aria-label="Toggle navigation menu"
+                    aria-expanded="false"
+                    aria-controls="navLinks"
+                    type="button">
                     <span></span>
                     <span></span>
                     <span></span>
                 </button>
-                
+
                 <ul class="nav-links" id="navLinks">
                     <li><a href="#home" class="nav-link">Home</a></li>
                     <li><a href="#about" class="nav-link">About</a></li>
@@ -61,86 +81,110 @@
                     <li><a href="#achievements" class="nav-link">Achievements</a></li>
                     <li><a href="#contact" class="nav-link">Contact</a></li>
                     <li>
-                        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" type="button">
                             <i class="fas fa-moon"></i>
                         </button>
                     </li>
                 </ul>
+
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
     <section id="home" class="hero" role="banner">
+
         <div class="hero-background">
             <canvas id="particlesCanvas"></canvas>
         </div>
-        
+
         <div class="container">
             <div class="hero-content">
+
                 <div class="hero-text">
+
                     <div class="hero-greeting">Hello, I'm</div>
+
                     <h1 class="hero-title">Harsh Jethwa</h1>
+
                     <div class="hero-roles">
                         <span class="role-text" id="typingText">Computer Engineering Student</span>
                         <span class="cursor">|</span>
                     </div>
+
                     <p class="hero-tagline">
-                        I build java-based applications and web projects and UI/UX projects while strengthening my core knowledge in Operating Systems, Computer Networks, Microprocessors, DBMS, JAVA, and PYTHON.
+                        I build Java-based applications and full-stack web projects while
+                        strengthening my knowledge of Data Structures and Algorithms,
+                        Operating Systems, Computer Networks, DBMS, and Python.
                     </p>
+
                     <div class="hero-cta">
                         <a href="#projects" class="btn btn-primary">
                             <i class="fas fa-code"></i> View My Projects
                         </a>
+
                         <a href="#contact" class="btn btn-outline">
                             <i class="fas fa-envelope"></i> Contact Me
                         </a>
                     </div>
+
                     <div class="hero-status">
                         <i class="fas fa-circle status-icon"></i>
-                        Currently improving problem-solving & building projects
+                        Currently improving problem-solving skills and building projects
                     </div>
+
                 </div>
-                
-           
+
                 <div class="about-image">
                     <div class="image-wrapper">
-                        <img src="about.jpg" alt="Harsh Jethwa profile photo">
+                        <img src="about.jpg" alt="Portrait of Harsh Jethwa" loading="eager">
                         <div class="image-border"></div>
                     </div>
                 </div>
+
             </div>
         </div>
-        
+
         <div class="scroll-indicator">
             <a href="#about" aria-label="Scroll to about section">
                 <i class="fas fa-chevron-down"></i>
             </a>
         </div>
+
     </section>
 
     <!-- About Section -->
     <section id="about" class="about section">
         <div class="container">
+
             <div class="section-header">
                 <h2 class="section-title">About Me</h2>
                 <div class="section-underline"></div>
             </div>
-            
+
             <div class="about-content">
+
                 <div class="about-image">
                     <div class="image-wrapper">
-                        <img src="profile.jpg" alt="Harsh Jethwa profile photo">
+                        <img src="profile.jpg" alt="Harsh Jethwa profile photo" loading="lazy">
                         <div class="image-border"></div>
                     </div>
                 </div>
-                
+
                 <div class="about-text">
+
                     <p class="about-description">
-                        I am a 3rd-year Computer Engineering student at Parul University with a strong interest in JAVA DSA programming and full stack development. I enjoy solving logical problems, building small real-world projects, and understanding how systems work internally — from microprocessors to operating systems. Currently, I am improving my problem-solving skills and building practical projects to prepare for internships and industry-level development.
+                        I am a third-year Computer Engineering student at Parul University
+                        with a strong interest in Java, Data Structures and Algorithms (DSA),
+                        and full-stack development. I enjoy solving logical problems,
+                        building real-world applications, and understanding how computer
+                        systems work internally. I am continuously improving my technical
+                        skills through coding practice and practical software development
+                        to prepare for software engineering internships and industry roles.
                     </p>
-                    
+
                     <div class="quick-info">
+
                         <div class="info-card">
                             <i class="fas fa-graduation-cap"></i>
                             <div class="info-content">
@@ -148,7 +192,7 @@
                                 <p>B.Tech Computer Engineering</p>
                             </div>
                         </div>
-                        
+
                         <div class="info-card">
                             <i class="fas fa-university"></i>
                             <div class="info-content">
@@ -156,27 +200,29 @@
                                 <p>Parul University</p>
                             </div>
                         </div>
-                        
+
                         <div class="info-card">
                             <i class="fas fa-laptop-code"></i>
                             <div class="info-content">
                                 <h4>Interests</h4>
-                                <p>JAVA, DBMS, Python, Web Dev, OS, CN</p>
+                                <p>Java, DSA, DBMS, Python, Web Development, OS, CN</p>
                             </div>
                         </div>
-                        
+
                         <div class="info-card">
                             <i class="fas fa-bullseye"></i>
                             <div class="info-content">
                                 <h4>Goal</h4>
-                                <p>Web Development Internship</p>
+                                <p>Software Development Internship</p>
                             </div>
                         </div>
+
                     </div>
-                    
+
                     <a href="Harsh_Jethwa_Resume_ATS.pdf" class="btn btn-primary" download>
                         <i class="fas fa-file-pdf"></i> Download Resume
                     </a>
+
                 </div>
             </div>
         </div>
@@ -185,19 +231,23 @@
     <!-- Skills Section -->
     <section id="skills" class="skills section">
         <div class="container">
+
             <div class="section-header">
                 <h2 class="section-title">Skills & Technologies</h2>
                 <div class="section-underline"></div>
-                <p class="section-subtitle">A comprehensive overview of my technical expertise</p>
+                <p class="section-subtitle">An overview of my technical skills and tools</p>
             </div>
-            
+
             <div class="skills-grid">
+
                 <!-- Programming Languages -->
                 <div class="skill-category">
                     <h3 class="category-title">
                         <i class="fas fa-code"></i> Programming Languages
                     </h3>
+
                     <div class="skills-list">
+
                         <div class="skill-item" data-skill="Java" data-level="80">
                             <div class="skill-info">
                                 <span class="skill-name">Java</span>
@@ -207,7 +257,7 @@
                                 <div class="skill-progress" data-progress="80"></div>
                             </div>
                         </div>
-                        
+
                         <div class="skill-item" data-skill="Python" data-level="70">
                             <div class="skill-info">
                                 <span class="skill-name">Python</span>
@@ -217,7 +267,7 @@
                                 <div class="skill-progress" data-progress="70"></div>
                             </div>
                         </div>
-                        
+
                         <div class="skill-item" data-skill="JavaScript" data-level="50">
                             <div class="skill-info">
                                 <span class="skill-name">JavaScript</span>
@@ -227,7 +277,7 @@
                                 <div class="skill-progress" data-progress="50"></div>
                             </div>
                         </div>
-                        
+
                         <div class="skill-item" data-skill="C" data-level="90">
                             <div class="skill-info">
                                 <span class="skill-name">C</span>
@@ -237,15 +287,18 @@
                                 <div class="skill-progress" data-progress="90"></div>
                             </div>
                         </div>
+
                     </div>
                 </div>
-                
+
                 <!-- Web Technologies -->
                 <div class="skill-category">
                     <h3 class="category-title">
                         <i class="fas fa-globe"></i> Web Technologies
                     </h3>
+
                     <div class="skills-list">
+
                         <div class="skill-item" data-skill="HTML5" data-level="90">
                             <div class="skill-info">
                                 <span class="skill-name">HTML5</span>
@@ -255,7 +308,7 @@
                                 <div class="skill-progress" data-progress="90"></div>
                             </div>
                         </div>
-                        
+
                         <div class="skill-item" data-skill="CSS3" data-level="85">
                             <div class="skill-info">
                                 <span class="skill-name">CSS3</span>
@@ -265,7 +318,7 @@
                                 <div class="skill-progress" data-progress="85"></div>
                             </div>
                         </div>
-                        
+
                         <div class="skill-item" data-skill="React" data-level="50">
                             <div class="skill-info">
                                 <span class="skill-name">React</span>
@@ -275,7 +328,7 @@
                                 <div class="skill-progress" data-progress="50"></div>
                             </div>
                         </div>
-                        
+
                         <div class="skill-item" data-skill="Node.js" data-level="15">
                             <div class="skill-info">
                                 <span class="skill-name">Node.js</span>
@@ -285,15 +338,18 @@
                                 <div class="skill-progress" data-progress="15"></div>
                             </div>
                         </div>
+
                     </div>
                 </div>
-                
+
                 <!-- Core Subjects -->
                 <div class="skill-category">
                     <h3 class="category-title">
                         <i class="fas fa-book"></i> Core Subjects
                     </h3>
+
                     <div class="skills-list">
+
                         <div class="skill-item" data-skill="Data Structures & Algorithms" data-level="80">
                             <div class="skill-info">
                                 <span class="skill-name">Data Structures & Algorithms</span>
@@ -303,7 +359,7 @@
                                 <div class="skill-progress" data-progress="80"></div>
                             </div>
                         </div>
-                        
+
                         <div class="skill-item" data-skill="Database Management (DBMS)" data-level="75">
                             <div class="skill-info">
                                 <span class="skill-name">Database Management (DBMS)</span>
@@ -313,7 +369,7 @@
                                 <div class="skill-progress" data-progress="75"></div>
                             </div>
                         </div>
-                        
+
                         <div class="skill-item" data-skill="Operating Systems" data-level="70">
                             <div class="skill-info">
                                 <span class="skill-name">Operating Systems</span>
@@ -323,7 +379,7 @@
                                 <div class="skill-progress" data-progress="70"></div>
                             </div>
                         </div>
-                        
+
                         <div class="skill-item" data-skill="Computer Networks" data-level="70">
                             <div class="skill-info">
                                 <span class="skill-name">Computer Networks</span>
@@ -334,24 +390,27 @@
                             </div>
                         </div>
 
-                        <div class="skill-item" data-skill="Operating Systems" data-level="70">
+                        <div class="skill-item" data-skill="AWS Fundamentals" data-level="70">
                             <div class="skill-info">
-                                <span class="skill-name">AWS foundations</span>
+                                <span class="skill-name">AWS Fundamentals</span>
                                 <span class="skill-percentage">70%</span>
                             </div>
                             <div class="skill-bar">
                                 <div class="skill-progress" data-progress="70"></div>
                             </div>
                         </div>
+
                     </div>
                 </div>
-                
+
                 <!-- Tools & Technologies -->
                 <div class="skill-category">
                     <h3 class="category-title">
                         <i class="fas fa-tools"></i> Tools & Technologies
                     </h3>
+
                     <div class="skills-list">
+
                         <div class="skill-item" data-skill="Git & GitHub" data-level="80">
                             <div class="skill-info">
                                 <span class="skill-name">Git & GitHub</span>
@@ -361,7 +420,7 @@
                                 <div class="skill-progress" data-progress="80"></div>
                             </div>
                         </div>
-                        
+
                         <div class="skill-item" data-skill="Linux" data-level="70">
                             <div class="skill-info">
                                 <span class="skill-name">Linux</span>
@@ -371,7 +430,7 @@
                                 <div class="skill-progress" data-progress="70"></div>
                             </div>
                         </div>
-                        
+
                         <div class="skill-item" data-skill="VS Code" data-level="85">
                             <div class="skill-info">
                                 <span class="skill-name">VS Code</span>
@@ -381,7 +440,7 @@
                                 <div class="skill-progress" data-progress="85"></div>
                             </div>
                         </div>
-                        
+
                         <div class="skill-item" data-skill="Figma" data-level="65">
                             <div class="skill-info">
                                 <span class="skill-name">Figma</span>
@@ -392,17 +451,19 @@
                             </div>
                         </div>
 
-                        <div class="skill-item" data-skill="Figma" data-level="65">
+                        <div class="skill-item" data-skill="WordPress" data-level="65">
                             <div class="skill-info">
-                                <span class="skill-name">wordpress</span>
+                                <span class="skill-name">WordPress</span>
                                 <span class="skill-percentage">65%</span>
                             </div>
                             <div class="skill-bar">
                                 <div class="skill-progress" data-progress="65"></div>
                             </div>
                         </div>
+
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
@@ -410,287 +471,320 @@
     <!-- Projects Section -->
     <section id="projects" class="projects section">
         <div class="container">
+
             <div class="section-header">
                 <h2 class="section-title">Featured Projects</h2>
                 <div class="section-underline"></div>
                 <p class="section-subtitle">A collection of my recent work and personal projects</p>
             </div>
-            
+
             <div class="project-filters">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="web">Web</button>
-                <button class="filter-btn" data-filter="java">Java</button>
-                <button class="filter-btn" data-filter="python">Python</button>
-                <button class="filter-btn" data-filter="uiux">UI/UX</button>
+                <button class="filter-btn active" data-filter="all" type="button">All</button>
+                <button class="filter-btn" data-filter="web" type="button">Web</button>
+                <button class="filter-btn" data-filter="java" type="button">Java</button>
+                <button class="filter-btn" data-filter="python" type="button">Python</button>
+                <button class="filter-btn" data-filter="uiux" type="button">UI/UX</button>
             </div>
-            
+
             <div class="projects-grid">
-                <!-- Project 1: QR Code Scanner & Generator -->
+
+                <!-- Project 1: Scanify -->
                 <div class="project-card" data-category="web java">
                     <div class="project-image">
-                        <img src="scanify.png" alt="QR Code Scanner & Generator">
+                        <img src="scanify.png" alt="Scanify QR Code Scanner and Generator" loading="lazy">
+
                         <div class="project-overlay">
-                            <button class="btn btn-icon" onclick="openProjectModal('qr-project')">
+                            <button class="btn btn-icon" onclick="openProjectModal('qr-project')" type="button">
                                 <i class="fas fa-eye"></i> View Details
                             </button>
                         </div>
                     </div>
+
                     <div class="project-content">
                         <h3 class="project-title">QR Code Scanner & Generator</h3>
+
                         <p class="project-description">
-                            A Java-based application for scanning and generating QR codes with a user-friendly GUI.
+                            A Java-based application for scanning and generating QR codes
+                            with a user-friendly graphical interface.
                         </p>
-                        <div class="project-tags">  
+
+                        <div class="project-tags">
                             <span class="tag">Java</span>
                             <span class="tag">Swing</span>
                             <span class="tag">ZXing</span>
                         </div>
+
                         <div class="project-links">
-                            <a href="https://jethwa76.github.io/Scanify/" 
-                               class="project-btn live-demo" 
-                               target="https://jethwa76.github.io/Scanify/" 
-                               rel="noopener noreferrer" 
-                               aria-label="View live demo">
+                            <a href="https://jethwa76.github.io/Scanify/"
+                               class="project-btn live-demo"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="View Scanify live demo">
                                 <i class="fas fa-external-link-alt"></i>
                             </a>
-                            <a href="https://github.com/jethwa76/Scanify" 
-                               class="project-btn github-repo" 
-                               target="https://github.com/jethwa76/Scanify" 
-                               rel="noopener noreferrer" 
-                               aria-label="View GitHub repository">
+
+                            <a href="https://github.com/jethwa76/Scanify"
+                               class="project-btn github-repo"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="View Scanify GitHub repository">
                                 <i class="fab fa-github"></i>
                             </a>
                         </div>
                     </div>
                 </div>
 
-<!-- Project 2: Snake Game -->
-<div class="project-card" data-category="web javascript uiux python">
-    <div class="project-image">
-        <img src="snake game.png" alt="Snake Game">
-        <div class="project-overlay">
-            <button class="btn btn-icon" onclick="openProjectModal('snake game')">
-                <i class="fas fa-eye"></i> View Details
-            </button>
-        </div>
-    </div>
+                <!-- Project 2: Snake Game -->
+                <div class="project-card" data-category="web javascript uiux">
+                    <div class="project-image">
+                        <img src="snake game.png" alt="Snake Game project" loading="lazy">
 
-    <div class="project-content">
-        <h3 class="project-title">Snake Game</h3>
+                        <div class="project-overlay">
+                            <button class="btn btn-icon" onclick="openProjectModal('snake game')" type="button">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
 
-        <p class="project-description">
-            An interactive and responsive Snake Game built using modern web technologies.
-            Players control the snake to collect food, grow in length, and achieve the highest
-            score while avoiding collisions.
-        </p>
+                    <div class="project-content">
+                        <h3 class="project-title">Snake Game</h3>
 
-        <div class="project-tags">
-            <span class="tag">HTML5</span>
-            <span class="tag">CSS3</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">UI/UX</span>
-        </div>
+                        <p class="project-description">
+                            An interactive and responsive Snake Game built using modern
+                            web technologies. Players control the snake to collect food,
+                            grow in length, and achieve a high score while avoiding collisions.
+                        </p>
 
-        <div class="project-links">
-            <a href="https://jethwa76.github.io/Snake-game/" 
-               class="project-btn live-demo" 
-               target="_blank" 
-               rel="noopener noreferrer" 
-               aria-label="View live demo">
-                <i class="fas fa-external-link-alt"></i>
-            </a>
+                        <div class="project-tags">
+                            <span class="tag">HTML5</span>
+                            <span class="tag">CSS3</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">UI/UX</span>
+                        </div>
 
-            <a href="https://github.com/jethwa76/Snake-game" 
-               class="project-btn github-repo" 
-               target="_blank" 
-               rel="noopener noreferrer" 
-               aria-label="View GitHub repository">
-                <i class="fab fa-github"></i>
-            </a>
-        </div>
-    </div>
-</div>
-<!-- Project 03: TaskNest To-Do App -->
-<div class="project-card" data-category="web javascript uiux productivity">
-    <div class="project-image">
-        <img src="taskflow.png" alt="Taskflow To-Do App">
-        <div class="project-overlay">
-            <button class="btn btn-icon" onclick="openProjectModal('tasknest')">
-                <i class="fas fa-eye"></i> View Details
-            </button>
-        </div>
-    </div>
+                        <div class="project-links">
+                            <a href="https://jethwa76.github.io/Snake-game/"
+                               class="project-btn live-demo"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="View Snake Game live demo">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
 
-    <div class="project-content">
-        <h3 class="project-title">Taskflow</h3>
+                            <a href="https://github.com/jethwa76/Snake-game"
+                               class="project-btn github-repo"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="View Snake Game GitHub repository">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
 
-        <p class="project-description">
-            Taskflow is a modern and responsive productivity web application designed
-            to help users efficiently manage daily tasks. It features smart task
-            organization, priority management, and a clean UI/UX focused on improving
-            focus and workflow for students and professionals.
-        </p>
+                <!-- Project 3: Taskflow -->
+                <div class="project-card" data-category="web javascript uiux productivity">
+                    <div class="project-image">
+                        <img src="taskflow.png" alt="Taskflow To-Do application" loading="lazy">
 
-        <div class="project-tags">
-            <span class="tag">HTML5</span>
-            <span class="tag">CSS3</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">UI/UX</span>
-            <span class="tag">Productivity</span>
-            <span class="tag">flask framework</span>
-        </div>
+                        <div class="project-overlay">
+                            <button class="btn btn-icon" onclick="openProjectModal('tasknest')" type="button">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
 
-        <div class="project-links">
-            <a href="https://taskflow-2-jikw.onrender.com" 
-               class="project-btn live-demo" 
-               target="https://taskflow-2-jikw.onrender.com" 
-               rel="noopener noreferrer" 
-               aria-label="View live demo">
-                <i class="fas fa-external-link-alt"></i>
-            </a>
+                    <div class="project-content">
+                        <h3 class="project-title">Taskflow</h3>
 
-            <a href="https://github.com/jethwa76/Taskflow" 
-               class="project-btn github-repo" 
-               target="https://github.com/jethwa76/Taskflow" 
-               rel="noopener noreferrer" 
-               aria-label="View GitHub repository">
-                <i class="fab fa-github"></i>
-            </a>
-        </div>
-    </div>
-</div>
-<!-- Project 4: Advanced Calculator Web App -->
-<div class="project-card" data-category="web javascript">
-    <div class="project-image">
-        <img src="calcxpert.png" alt="Advanced Calculator Web App">
-        <div class="project-overlay">
-            <button class="btn btn-icon" onclick="openProjectModal('calcxpert')">
-                <i class="fas fa-eye"></i> View Details
-            </button>
-        </div>
-    </div>
-    <div class="project-content">
-        <h3 class="project-title">Calcxepert</h3>
-        <p class="project-description">
-            A modern and responsive calculator web application featuring real-time calculations,
-            keyboard support, and a clean, intuitive user interface for seamless mathematical operations.
-        </p>
-        <div class="project-tags">  
-            <span class="tag">HTML</span>
-            <span class="tag">CSS</span>
-            <span class="tag">JavaScript</span>
-        </div>
-        <div class="project-links">
-            <a href="https://jethwa76.github.io/CalcXpert/" 
-               class="project-btn live-demo" 
-               target="https://jethwa76.github.io/CalcXpert/" 
-               rel="noopener noreferrer" 
-               aria-label="View live demo">
-                <i class="fas fa-external-link-alt"></i>
-            </a>
-            <a href="https://github.com/jethwa76/CalcXpert" 
-               class="project-btn github-repo" 
-               target="https://github.com/jethwa76/CalcXpert" 
-               rel="noopener noreferrer" 
-               aria-label="View GitHub repository">
-                <i class="fab fa-github"></i>
-            </a>
-        </div>
-    </div>
-</div>
-<!-- travelloop App -->
-<div class="project-card" data-category="web javascript react node mongodb">
-    <div class="project-image">
-        <img src="travelloop.png" alt="TravelLoop Web App">
-        <div class="project-overlay">
-            <button class="btn btn-icon" onclick="openProjectModal('travelloop')">
-                <i class="fas fa-eye"></i> View Details
-            </button>
-        </div>
-    </div>
-    <div class="project-content">
-        <h3 class="project-title">
-            TravelLoop Web App
-        </h3>
-        <p class="project-description">
-            A full-stack travel management platform that helps users explore
-            destinations, plan trips, manage bookings, and create personalized
-            travel experiences. Includes user authentication, destination search,
-            trip planning, booking management, and an interactive responsive UI.
-        </p>
-        <div class="project-tags">
-            <span class="tag">React.js</span>
-            <span class="tag">Node.js</span>
-            <span class="tag">Express.js</span>
-            <span class="tag">MongoDB</span>
-            <span class="tag">JWT</span>
-            <span class="tag">UI/UX</span>
-        </div>
-        <div class="project-links">
-            <a href="https://traveloop-one.vercel.app/"
-               class="project-btn live-demo"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="View live demo">
-                <i class="fas fa-external-link-alt"></i>
-            </a>
-            <a href="https://github.com/jethwa76/travelloop.git"
-               class="project-btn github-repo"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="View GitHub repository">
-                <i class="fab fa-github"></i>
-            </a>
+                        <p class="project-description">
+                            Taskflow is a modern and responsive productivity web application
+                            designed to help users manage daily tasks. It features task
+                            organization, priority management, and a clean interface focused
+                            on improving productivity and workflow.
+                        </p>
 
-        </div>
+                        <div class="project-tags">
+                            <span class="tag">HTML5</span>
+                            <span class="tag">CSS3</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">UI/UX</span>
+                            <span class="tag">Productivity</span>
+                            <span class="tag">Flask</span>
+                        </div>
 
-    </div>
+                        <div class="project-links">
+                            <a href="https://taskflow-2-jikw.onrender.com"
+                               class="project-btn live-demo"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="View Taskflow live demo">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
 
-</div>
+                            <a href="https://github.com/jethwa76/Taskflow"
+                               class="project-btn github-repo"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="View Taskflow GitHub repository">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4: CalcXpert -->
+                <div class="project-card" data-category="web javascript">
+                    <div class="project-image">
+                        <img src="calcxpert.png" alt="CalcXpert calculator application" loading="lazy">
+
+                        <div class="project-overlay">
+                            <button class="btn btn-icon" onclick="openProjectModal('calcxpert')" type="button">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="project-content">
+                        <h3 class="project-title">CalcXpert</h3>
+
+                        <p class="project-description">
+                            A modern and responsive calculator web application featuring
+                            real-time calculations, keyboard support, and a clean,
+                            intuitive user interface for mathematical operations.
+                        </p>
+
+                        <div class="project-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">JavaScript</span>
+                        </div>
+
+                        <div class="project-links">
+                            <a href="https://jethwa76.github.io/CalcXpert/"
+                               class="project-btn live-demo"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="View CalcXpert live demo">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+
+                            <a href="https://github.com/jethwa76/CalcXpert"
+                               class="project-btn github-repo"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="View CalcXpert GitHub repository">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5: TravelLoop -->
+                <div class="project-card" data-category="web javascript react node mongodb">
+                    <div class="project-image">
+                        <img src="travelloop.png" alt="TravelLoop full-stack travel management application" loading="lazy">
+
+                        <div class="project-overlay">
+                            <button class="btn btn-icon" onclick="openProjectModal('travelloop')" type="button">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="project-content">
+                        <h3 class="project-title">TravelLoop Web App</h3>
+
+                        <p class="project-description">
+                            A full-stack travel management platform that helps users explore
+                            destinations, plan trips, manage itineraries, and organize travel
+                            experiences. It includes user authentication, trip planning,
+                            booking management, and a responsive user interface.
+                        </p>
+
+                        <div class="project-tags">
+                            <span class="tag">React.js</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">Express.js</span>
+                            <span class="tag">MongoDB</span>
+                            <span class="tag">JWT</span>
+                            <span class="tag">UI/UX</span>
+                        </div>
+
+                        <div class="project-links">
+                            <a href="https://traveloop-one.vercel.app/"
+                               class="project-btn live-demo"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="View TravelLoop live demo">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+
+                            <a href="https://github.com/jethwa76/travelloop"
+                               class="project-btn github-repo"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="View TravelLoop GitHub repository">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
-</section>
+    </section>
 
     <!-- Education Section -->
     <section id="education" class="education section">
         <div class="container">
+
             <div class="section-header">
                 <h2 class="section-title">Education</h2>
                 <div class="section-underline"></div>
             </div>
-            
+
             <div class="education-content">
                 <div class="education-card">
+
                     <div class="education-icon">
                         <i class="fas fa-graduation-cap"></i>
                     </div>
+
                     <div class="education-details">
-                        <h3 class="education-degree">Bachelor of Technology - Computer Engineering</h3>
+
+                        <h3 class="education-degree">
+                            Bachelor of Technology - Computer Engineering
+                        </h3>
+
                         <p class="education-university">
                             <i class="fas fa-university"></i> Parul University
                         </p>
+
                         <p class="education-duration">
                             <i class="fas fa-calendar"></i> 2024 - 2028
                         </p>
+
                         <p class="education-status">
-                            <i class="fas fa-check-circle"></i> Currently in 3rd-year Year
+                            <i class="fas fa-check-circle"></i> Currently in 3rd Year
                         </p>
-                        
+
                         <div class="coursework">
                             <h4>Relevant Coursework:</h4>
+
                             <div class="course-tags">
-                                <span class="course-tag">c programming</span>
-                                <span class="course-tag">open source Software(basic linux)</span>
-                                <span class="course-tag">design thinking(basic UI UX)</span>
+                                <span class="course-tag">C Programming</span>
+                                <span class="course-tag">Open Source Software (Basic Linux)</span>
+                                <span class="course-tag">Design Thinking (Basic UI/UX)</span>
                                 <span class="course-tag">Database Management Systems</span>
-                                <span class="course-tag">DSA in C</span>
+                                <span class="course-tag">Data Structures & Algorithms in C</span>
                                 <span class="course-tag">Object-Oriented Programming (Java)</span>
                                 <span class="course-tag">Python Programming</span>
                                 <span class="course-tag">Operating Systems</span>
                                 <span class="course-tag">Computer Networks</span>
                             </div>
                         </div>
-                        
+
                         <div class="progress-timeline">
                             <div class="timeline-bar">
                                 <div class="timeline-progress" style="width: 75%;">
@@ -698,298 +792,390 @@
                                 </div>
                             </div>
                         </div>
+
                     </div>
                 </div>
             </div>
+
         </div>
     </section>
 
     <!-- Achievements Section -->
     <section id="achievements" class="achievements section">
         <div class="container">
+
             <div class="section-header">
                 <h2 class="section-title">Achievements & Certifications</h2>
                 <div class="section-underline"></div>
             </div>
-            
+
             <div class="achievements-grid">
+
+                <!-- Coding Practice -->
                 <div class="achievement-card">
                     <div class="achievement-icon">
                         <i class="fas fa-code"></i>
                     </div>
+
                     <h3 class="achievement-title">Problem Solving</h3>
+
                     <p class="achievement-description">
-                        Solved 100+ coding problems on LeetCode and CodeChef
-                    </p> 
-                <a href="https://leetcode.com/u/harsh_jethwa/" target="_blank">
-    <div class="achievement-badge">
-        <i class="fas fa-laptop-code"></i>
-    </div>
-    <a href="https://www.codechef.com/users/harsh_jethwa76" target="_blank">
-    <div class="achievement-badge">
-        <i class="fas fa-trophy"></i>
-    </div>
-</a>
-</a>
-</div>
-<div class="achievement-card">
-    <div class="achievement-icon">
-        <i class="fas fa-laptop-code"></i>
-    </div>
+                        Solved 100+ coding problems across LeetCode and CodeChef.
+                    </p>
 
-<h3 class="achievement-title">PU  CODE HACKATHON 3.O</h3>
+                    <div class="achievement-badges">
+                        <a href="https://leetcode.com/u/harsh_jethwa/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="Visit LeetCode profile">
+                            <div class="achievement-badge">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                        </a>
 
-    <p class="achievement-description">
-        Participated in national-level hackathon in our collage in 2026 , 23 -24 january . 34 hour hackathon.
-    </p>
+                        <a href="https://www.codechef.com/users/harsh_jethwa76"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="Visit CodeChef profile">
+                            <div class="achievement-badge">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                        </a>
+                    </div>
+                </div>
 
-     <a href="hackathon.pdf" 
-       target="_blank" 
-       rel="noopener noreferrer" 
-       class="verify-link">
-        <i class="fas fa-external-link-alt"></i> Verify Certificate
-    </a>
-</div>
-<div class="achievement-card">
-    <div class="achievement-icon">
-        <i class="fas fa-certificate"></i>
-    </div>
+                <!-- PU Code Hackathon -->
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
 
-    <h3 class="achievement-title">Database Management</h3>
+                    <h3 class="achievement-title">PU Code Hackathon 3.0</h3>
 
-    <p class="achievement-description">
-        Certified in SQL and Database Design
-    </p>
+                    <p class="achievement-description">
+                        Participated in PU Code Hackathon 3.0, a 34-hour hackathon
+                        conducted in January 2026.
+                    </p>
 
-    <a href="DBMS.pdf" 
-       target="_blank" 
-       rel="noopener noreferrer" 
-       class="verify-link">
-        <i class="fas fa-external-link-alt"></i> Verify Certificate
-    </a>
-</div>
-<div class="achievement-card">
-    <div class="achievement-icon">
-        <i class="fas fa-certificate"></i>
-    </div>
+                    <a href="hackathon.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="verify-link">
+                        <i class="fas fa-external-link-alt"></i> Verify Certificate
+                    </a>
+                </div>
 
-    <h3 class="achievement-title">API development</h3>
+                <!-- DBMS -->
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
 
-    <p class="achievement-description">
-        Certified in API Development Web API Security
-    </p>
+                    <h3 class="achievement-title">Database Management</h3>
 
-    <a href="API Development Web API Security.pdf" 
-       target="_blank" 
-       rel="noopener noreferrer" 
-       class="verify-link">
-        <i class="fas fa-external-link-alt"></i> Verify Certificate
-    </a>
-</div>
-<div class="achievement-card">
-    <div class="achievement-icon">
-        <i class="fas fa-certificate"></i>
-    </div>
+                    <p class="achievement-description">
+                        Certified in SQL and Database Design.
+                    </p>
 
-    <h3 class="achievement-title">opreating system</h3>
+                    <a href="DBMS.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="verify-link">
+                        <i class="fas fa-external-link-alt"></i> Verify Certificate
+                    </a>
+                </div>
 
-    <p class="achievement-description">
-        Certified in opreating system basics.
-    </p>
+                <!-- API Development -->
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
 
-    <a href="opreating system basic.pdf" 
-       target="_blank" 
-       rel="noopener noreferrer" 
-       class="verify-link">
-        <i class="fas fa-external-link-alt"></i> Verify Certificate
-    </a>
-</div>
-<div class="achievement-card">
-    <div class="achievement-icon">
-        <i class="fas fa-certificate"></i>
-    </div>
+                    <h3 class="achievement-title">API Development & Web API Security</h3>
 
-    <h3 class="achievement-title">devtown  learning</h3>
+                    <p class="achievement-description">
+                        Completed certification in Web API Security.
+                    </p>
 
-    <p class="achievement-description">
-        Learnig in devtown comapany.
-    </p>
+                    <a href="API Development Web API Security.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="verify-link">
+                        <i class="fas fa-external-link-alt"></i> Verify Certificate
+                    </a>
+                </div>
 
-    <a href="devtown  learning certificate.pdf" 
-       target="_blank" 
-       rel="noopener noreferrer" 
-       class="verify-link">
-        <i class="fas fa-external-link-alt"></i> Verify Certificate
-    </a>
-</div>
-<div class="achievement-card">
-    <div class="achievement-icon">
-        <i class="fas fa-certificate"></i>
-    </div>
+                <!-- Operating Systems -->
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
 
-    <h3 class="achievement-title">Generative AI Foundations</h3>
+                    <h3 class="achievement-title">Operating Systems Fundamentals</h3>
 
-    <p class="achievement-description">
-       Certified in Generative AI Foundations: Advanced Generative AI Techniques for IT
-    </p>
+                    <p class="achievement-description">
+                        Completed foundational learning in Operating Systems.
+                    </p>
 
-    <a href="AI.pdf" 
-       target="_blank" 
-       rel="noopener noreferrer" 
-       class="verify-link">
-        <i class="fas fa-external-link-alt"></i> Verify Certificate
-    </a>
-</div>
-<div class="achievement-card">
-    <div class="achievement-icon">
-        <i class="fas fa-network-wired"></i>
-    </div>
+                    <a href="opreating system basic.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="verify-link">
+                        <i class="fas fa-external-link-alt"></i> Verify Certificate
+                    </a>
+                </div>
 
-    <h3 class="achievement-title">Computer Networks</h3>
+                <!-- Devtown -->
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
 
-    <p class="achievement-description">
-        Certified in Computer Networks fundamentals, including networking concepts, protocols, and communication basics.
-    </p>
+                    <h3 class="achievement-title">Devtown Learning Program</h3>
 
-    <a href="computer networks.pdf" 
-       target="_blank" 
-       rel="noopener noreferrer" 
-       class="verify-link">
-        <i class="fas fa-external-link-alt"></i> Verify Certificate
-    </a>
-</div>
-<div class="achievement-card">
-    <div class="achievement-icon">
-        <i class="fas fa-laptop-code"></i>
-    </div>
+                    <p class="achievement-description">
+                        Completed a learning program through Devtown.
+                    </p>
 
-    <h3 class="achievement-title">Vibe With India Hackathon</h3>
+                    <a href="devtown  learning certificate.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="verify-link">
+                        <i class="fas fa-external-link-alt"></i> Verify Certificate
+                    </a>
+                </div>
 
-    <p class="achievement-description">
-        Participated in Vibe With India Hackathon and built innovative solutions while collaborating with developers to solve real-world problems.
-    </p>
+                <!-- Generative AI -->
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
 
-    <a href="vibe with india hackathon.pdf" 
-       target="_blank" 
-       rel="noopener noreferrer" 
-       class="verify-link">
-        <i class="fas fa-external-link-alt"></i> Verify Certificate
-    </a>
-</div>
-<div class="achievement-card">
-    <div class="achievement-icon">
-        <i class="fas fa-code"></i>
-    </div>
+                    <h3 class="achievement-title">Generative AI Foundations</h3>
 
-    <h3 class="achievement-title">Queue Cure Hackathon</h3>
+                    <p class="achievement-description">
+                        Certified in Generative AI Foundations: Advanced Generative AI
+                        Techniques for IT.
+                    </p>
 
-    <p class="achievement-description">
-        Participated in Queue Cure Hackathon and developed innovative solutions focused on solving real-world challenges through technology.
-    </p>
-    <a href="queue cure.pdf" 
-       target="_blank" 
-       rel="noopener noreferrer" 
-       class="verify-link">
-        <i class="fas fa-external-link-alt"></i> Verify Certificate
-    </a>
-</div>
-<div class="achievement-card">
-    <div class="achievement-icon">
-        <i class="fas fa-briefcase"></i>
-    </div>
+                    <a href="AI.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="verify-link">
+                        <i class="fas fa-external-link-alt"></i> Verify Certificate
+                    </a>
+                </div>
 
-    <h3 class="achievement-title">Full Stack Developer Intern</h3>
+                <!-- Computer Networks -->
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
 
-    <p class="achievement-description">
-        Received an offer letter from Decodes Lab for a Full Stack Developer Internship, working on modern web development technologies and real-world projects.
-    </p>
+                    <h3 class="achievement-title">Computer Networks</h3>
 
-    <a href="decodes lab offer letter.pdf" 
-       target="_blank" 
-       rel="noopener noreferrer" 
-       class="verify-link">
-        <i class="fas fa-external-link-alt"></i> Verify Offer Letter
-    </a>
-</div>
- </div>
- </div>
-</section>
+                    <p class="achievement-description">
+                        Certified in Computer Networks fundamentals, including
+                        networking concepts, protocols, and communication basics.
+                    </p>
+
+                    <a href="computer networks.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="verify-link">
+                        <i class="fas fa-external-link-alt"></i> Verify Certificate
+                    </a>
+                </div>
+
+                <!-- Vibe With India -->
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+
+                    <h3 class="achievement-title">Vibe With India Hackathon</h3>
+
+                    <p class="achievement-description">
+                        Participated in Vibe With India Hackathon and collaborated
+                        with developers to work on technology-based solutions.
+                    </p>
+
+                    <a href="vibe with india hackathon.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="verify-link">
+                        <i class="fas fa-external-link-alt"></i> Verify Certificate
+                    </a>
+                </div>
+
+                <!-- Queue Cure -->
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+
+                    <h3 class="achievement-title">Queue Cure Hackathon</h3>
+
+                    <p class="achievement-description">
+                        Participated in Queue Cure Hackathon and worked on
+                        technology-based solutions to real-world challenges.
+                    </p>
+
+                    <a href="queue cure.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="verify-link">
+                        <i class="fas fa-external-link-alt"></i> Verify Certificate
+                    </a>
+                </div>
+
+                <!-- Internship Offer -->
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+
+                    <h3 class="achievement-title">Full Stack Developer Intern</h3>
+
+                    <p class="achievement-description">
+                        Received an offer letter from Decodes Lab for a
+                        Full Stack Developer Internship.
+                    </p>
+
+                    <a href="decodes lab offer letter.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="verify-link">
+                        <i class="fas fa-external-link-alt"></i> Verify Offer Letter
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
 
     <!-- Contact Section -->
     <section id="contact" class="contact section">
         <div class="container">
+
             <div class="section-header">
                 <h2 class="section-title">Get In Touch</h2>
                 <div class="section-underline"></div>
-                <p class="section-subtitle">Feel free to reach out for collaborations, internships, or just a friendly chat!</p>
+
+                <p class="section-subtitle">
+                    Feel free to reach out for collaborations, internships, or professional opportunities.
+                </p>
             </div>
-            
+
             <div class="contact-content">
+
                 <div class="contact-info">
+
                     <div class="contact-card">
                         <i class="fas fa-envelope"></i>
                         <h3>Email</h3>
-                        <a href="mailto:harshyjethwa2020@gmail.com">harshyjethwa2020@gmail.com</a>
+                        <a href="mailto:harshyjethwa2020@gmail.com">
+                            harshyjethwa2020@gmail.com
+                        </a>
                     </div>
-                    
+
                     <div class="contact-card">
                         <i class="fab fa-github"></i>
                         <h3>GitHub</h3>
-                        <a href="https://github.com/jethwa76" target="_blank" rel="noopener noreferrer">github.com/jethwa76</a>
+                        <a href="https://github.com/jethwa76"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            github.com/jethwa76
+                        </a>
                     </div>
-                    
+
                     <div class="contact-card">
                         <i class="fab fa-linkedin"></i>
                         <h3>LinkedIn</h3>
-                        <a href="https://www.linkedin.com/in/harsh-jethwa-a2020531b/" 
-                        target="_blank" 
-                        rel="noopener noreferrer">
+                        <a href="https://www.linkedin.com/in/harsh-jethwa-a2020531b/"
+                           target="_blank"
+                           rel="noopener noreferrer">
                             linkedin.com/in/harsh-jethwa
                         </a>
                     </div>
-                    
+
                     <div class="contact-card">
-                     <i class="fas fa-phone"></i>
-                     <h3>Phone</h3>
-                    <a href="tel:+917990603019">Call Me On : +91-7990603019</a>
+                        <i class="fas fa-phone"></i>
+                        <h3>Phone</h3>
+                        <a href="tel:+917990603019">
+                            +91-7990603019
+                        </a>
                     </div>
+
                 </div>
-                
+
                 <div class="contact-form">
+
                     <form id="contactForm">
+
                         <div class="form-group">
                             <label for="name">Name</label>
-                            <input type="text" id="name" name="name" placeholder="Your Name" required>
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                placeholder="Your Name"
+                                autocomplete="name"
+                                required>
                             <span class="error-message" id="nameError"></span>
                         </div>
 
                         <div class="form-group">
                             <label for="email">Your Email</label>
-                            <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="your.email@example.com"
+                                autocomplete="email"
+                                required>
                             <span class="error-message" id="emailError"></span>
                         </div>
 
                         <div class="form-group">
                             <label for="subject">Subject</label>
-                            <input type="text" id="subject" name="subject" placeholder="Subject of your message" required>
+                            <input
+                                type="text"
+                                id="subject"
+                                name="subject"
+                                placeholder="Subject of your message"
+                                required>
                             <span class="error-message" id="subjectError"></span>
                         </div>
 
                         <div class="form-group">
                             <label for="message">Message</label>
-                            <textarea id="message" name="message" placeholder="Your message here..." rows="5" required></textarea>
+                            <textarea
+                                id="message"
+                                name="message"
+                                placeholder="Your message here..."
+                                rows="5"
+                                required></textarea>
                             <span class="error-message" id="messageError"></span>
                         </div>
-                        
-                        <!-- Honeypot for spam protection -->
-                        <input type="text" name="honeypot" style="display: none;" tabindex="-1" autocomplete="off">
+
+                        <!-- Honeypot Spam Protection -->
+                        <input
+                            type="text"
+                            name="honeypot"
+                            style="display: none;"
+                            tabindex="-1"
+                            autocomplete="off"
+                            aria-hidden="true">
 
                         <button type="submit" class="btn btn-primary">
                             <i class="fas fa-envelope"></i> Send Email
                         </button>
-                        
-                        <div class="form-status" id="formStatus"></div>
+
+                        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+
                     </form>
+
                 </div>
             </div>
         </div>
@@ -998,79 +1184,116 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
+
             <div class="footer-content">
+
                 <div class="footer-section">
+
                     <h3 class="footer-logo">Harsh Jethwa</h3>
+
                     <p class="footer-description">
-                        Computer Engineering Student passionate about building innovative solutions and learning new technologies.
+                        Computer Engineering student passionate about building
+                        software solutions, solving problems, and learning new technologies.
                     </p>
+
                     <div class="social-links">
-                        <a href="https://github.com/jethwa76" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+
+                        <a href="https://github.com/jethwa76"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="GitHub">
                             <i class="fab fa-github"></i>
                         </a>
-                        <a href="https://www.linkedin.com/in/harsh-jethwa-a2020531b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+
+                        <a href="https://www.linkedin.com/in/harsh-jethwa-a2020531b/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="LinkedIn">
                             <i class="fab fa-linkedin"></i>
                         </a>
-                        <a href="mailto:harshyjethwa2020@email.com" aria-label="Email">
+
+                        <a href="mailto:harshyjethwa2020@gmail.com"
+                           aria-label="Email">
                             <i class="fas fa-envelope"></i>
                         </a>
-                        <a href="tel:+91799060319" aria-label="Call">
-                         <i class="fas fa-phone-alt"></i>
+
+                        <a href="tel:+917990603019"
+                           aria-label="Call">
+                            <i class="fas fa-phone-alt"></i>
                         </a>
-                        <a href="Harsh_Jethwa_Resume_ATS.pdf" 
-                            download 
-                            aria-label="Download Resume">
-                                <i class="fas fa-file-pdf"></i>
-                            </a>
+
+                        <a href="Harsh_Jethwa_Resume_ATS.pdf"
+                           download
+                           aria-label="Download Resume">
+                            <i class="fas fa-file-pdf"></i>
+                        </a>
+
                     </div>
                 </div>
-                
+
                 <div class="footer-section">
+
                     <h4>Quick Links</h4>
+
                     <ul class="footer-links">
                         <li><a href="#home">Home</a></li>
                         <li><a href="#about">About</a></li>
                         <li><a href="#skills">Skills</a></li>
                         <li><a href="#projects">Projects</a></li>
                     </ul>
+
                 </div>
-                
+
                 <div class="footer-section">
+
                     <h4>More</h4>
+
                     <ul class="footer-links">
                         <li><a href="#education">Education</a></li>
                         <li><a href="#achievements">Achievements</a></li>
                         <li><a href="#contact">Contact</a></li>
-                        <li><a href="assets/resume.pdf" download>Resume</a></li>
+                        <li><a href="Harsh_Jethwa_Resume_ATS.pdf" download>Resume</a></li>
                     </ul>
+
                 </div>
+
             </div>
-            
+
             <div class="footer-bottom">
                 <p>&copy; 2026 Harsh Jethwa. All rights reserved.</p>
                 <p class="built-with">Built with HTML, CSS & JavaScript</p>
             </div>
+
         </div>
     </footer>
 
     <!-- Project Modal -->
     <div class="modal" id="projectModal">
         <div class="modal-content">
-            <button class="modal-close" onclick="closeProjectModal()" aria-label="Close modal">
+
+            <button
+                class="modal-close"
+                onclick="closeProjectModal()"
+                aria-label="Close modal"
+                type="button">
                 <i class="fas fa-times"></i>
             </button>
+
             <div class="modal-body" id="modalBody">
-                <!-- Content will be dynamically inserted -->
+                <!-- Project content is dynamically inserted here -->
             </div>
+
         </div>
     </div>
 
     <!-- Scroll to Top Button -->
-    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top" type="button">
         <i class="fas fa-arrow-up"></i>
     </button>
 
     <!-- JavaScript -->
     <script src="script.js"></script>
+
 </body>
 </html>
+```

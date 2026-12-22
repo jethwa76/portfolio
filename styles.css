@@ -720,13 +720,15 @@ button:disabled {
 
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--spacing-lg);
 }
 
 .skill-category {
+    min-width: 0;
     background-color: var(--bg-primary);
     padding: var(--spacing-lg);
+    border: 1px solid var(--border-color);
     border-radius: var(--radius-xl);
     box-shadow: var(--shadow-sm);
     transition: all var(--transition-base);
@@ -735,6 +737,7 @@ button:disabled {
 .skill-category:hover {
     transform: translateY(-5px);
     box-shadow: var(--shadow-md);
+    border-color: var(--primary-color);
 }
 
 .category-title {
@@ -749,6 +752,7 @@ button:disabled {
 
 .category-title i {
     color: var(--primary-color);
+    flex-shrink: 0;
 }
 
 .skills-list {
@@ -759,28 +763,34 @@ button:disabled {
 
 .skill-item {
     position: relative;
+    min-width: 0;
 }
 
 .skill-info {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: baseline;
+    gap: var(--spacing-sm);
     margin-bottom: var(--spacing-xs);
 }
 
 .skill-name {
     font-weight: 600;
     color: var(--text-primary);
+    min-width: 0;
 }
 
 .skill-percentage {
     font-size: 0.9rem;
     font-weight: 600;
     color: var(--primary-color);
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
 }
 
 .skill-bar {
-    height: 8px;
+    height: 10px;
+    width: 100%;
     background-color: var(--bg-tertiary);
     border-radius: var(--radius-full);
     overflow: hidden;
@@ -791,7 +801,8 @@ button:disabled {
     background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
     border-radius: var(--radius-full);
     width: 0;
-    transition: width 1.5s ease;
+    min-width: 0;
+    transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ============================================

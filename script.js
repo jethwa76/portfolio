@@ -284,23 +284,84 @@ initParticles();
 
 function animateSkills() {
     const skillItems = document.querySelectorAll('.skill-item');
-    
+    if (!skillItems.length) return;
+
+    const prefersReducedMotion =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function fillSkillBar(item, immediate = false) {
+        if (item.dataset.animated === 'true') return;
+
+        const progressBar = item.querySelector('.skill-progress');
+        if (!progressBar) return;
+
+        const rawValue =
+            progressBar.getAttribute('data-progress') ||
+            item.getAttribute('data-level') ||
+            '0';
+        const progress = Math.max(0, Math.min(100, Number(rawValue) || 0));
+        const skillName = item.getAttribute('data-skill') || 'Skill';
+        const barContainer = item.querySelector('.skill-bar');
+
+        if (barContainer) {
+            barContainer.setAttribute('role', 'progressbar');
+            barContainer.setAttribute('aria-label', `${skillName} proficiency`);
+            barContainer.setAttribute('aria-valuemin', '0');
+            barContainer.setAttribute('aria-valuemax', '100');
+            barContainer.setAttribute('aria-valuenow', String(progress));
+        }
+
+        item.dataset.animated = 'true';
+
+        if (immediate || prefersReducedMotion) {
+            progressBar.style.transition = 'none';
+            progressBar.style.width = `${progress}%`;
+            // Restore transition on the next frame for any later updates
+            requestAnimationFrame(() => {
+                progressBar.style.transition = '';
+            });
+            return;
+        }
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                progressBar.style.width = `${progress}%`;
+            });
+        });
+    }
+
+    function fillVisibleOrPassedSkills() {
+        const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+        skillItems.forEach(item => {
+            if (item.dataset.animated === 'true') return;
+            const rect = item.getBoundingClientRect();
+            if (rect.top <= viewportHeight) {
+                fillSkillBar(item);
+            }
+        });
+    }
+
+    if (!('IntersectionObserver' in window) || prefersReducedMotion) {
+        skillItems.forEach(item => fillSkillBar(item, true));
+        return;
+    }
+
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                const progressBar = entry.target.querySelector('.skill-progress');
-                const progress = progressBar.getAttribute('data-progress');
-                
-                setTimeout(() => {
-                    progressBar.style.width = progress + '%';
-                }, 200);
-                
+                fillSkillBar(entry.target);
                 observer.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.5 });
-    
+    }, { threshold: 0.1 });
+
     skillItems.forEach(item => observer.observe(item));
+
+    // Also fill any skill bars already in view or scrolled past (e.g., hash jumps or fast scrolls)
+    fillVisibleOrPassedSkills();
+    window.addEventListener('scroll', fillVisibleOrPassedSkills, { passive: true });
+    window.addEventListener('hashchange', () => setTimeout(fillVisibleOrPassedSkills, 300));
+    window.addEventListener('load', fillVisibleOrPassedSkills);
 }
 
 animateSkills();
@@ -642,27 +703,57 @@ scrollTop.addEventListener('click', () => {
 // Intersection Observer for Animations
 // ============================================
 
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
+const sections = document.querySelectorAll('.section');
+const prefersReducedMotion =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-        }
+function revealSection(section) {
+    section.style.opacity = '1';
+    section.style.transform = 'translateY(0)';
+}
+
+if (!('IntersectionObserver' in window) || prefersReducedMotion) {
+    sections.forEach(revealSection);
+} else {
+    const observerOptions = {
+        threshold: 0.05,
+        rootMargin: '0px 0px -20px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                revealSection(entry.target);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    function revealVisibleOrPassedSections() {
+        const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+        sections.forEach(section => {
+            const rect = section.getBoundingClientRect();
+            if (rect.top <= viewportHeight) {
+                revealSection(section);
+                observer.unobserve(section);
+            }
+        });
+    }
+
+    // Observe all sections for fade-in animation
+    sections.forEach(section => {
+        section.style.opacity = '0';
+        section.style.transform = 'translateY(30px)';
+        section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(section);
     });
-}, observerOptions);
 
-// Observe all sections for fade-in animation
-document.querySelectorAll('.section').forEach(section => {
-    section.style.opacity = '0';
-    section.style.transform = 'translateY(30px)';
-    section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-    observer.observe(section);
-});
+    // Ensure sections already visible or jumped to via hash never stay hidden
+    revealVisibleOrPassedSections();
+    window.addEventListener('scroll', revealVisibleOrPassedSections, { passive: true });
+    window.addEventListener('hashchange', () => setTimeout(revealVisibleOrPassedSections, 100));
+    window.addEventListener('load', revealVisibleOrPassedSections);
+}
 
 // ============================================
 // Active Navigation Link on Scroll

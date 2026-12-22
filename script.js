@@ -15,25 +15,60 @@ const particlesCanvas = document.getElementById('particlesCanvas');
 // Theme Management
 // ============================================
 
-function initTheme() {
-    const savedTheme = localStorage.getItem('theme') || 'light';
-    document.documentElement.setAttribute('data-theme', savedTheme);
-    updateThemeIcon(savedTheme);
+function getSavedTheme() {
+    try {
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+            return savedTheme;
+        }
+    } catch (error) {
+        console.warn('Could not read theme preference:', error);
+    }
+    return 'light';
+}
+
+function saveTheme(theme) {
+    try {
+        localStorage.setItem('theme', theme);
+    } catch (error) {
+        console.warn('Could not save theme preference:', error);
+    }
 }
 
 function updateThemeIcon(theme) {
+    if (!themeToggle) return;
     const icon = themeToggle.querySelector('i');
-    icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+    if (icon) {
+        icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+    }
+    themeToggle.setAttribute(
+        'aria-label',
+        theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+    );
+    themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
 }
 
-themeToggle.addEventListener('click', () => {
-    const currentTheme = document.documentElement.getAttribute('data-theme');
-    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    
-    document.documentElement.setAttribute('data-theme', newTheme);
-    localStorage.setItem('theme', newTheme);
-    updateThemeIcon(newTheme);
-});
+function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    updateThemeIcon(theme);
+}
+
+function initTheme() {
+    applyTheme(getSavedTheme());
+}
+
+if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+        applyTheme(newTheme);
+        saveTheme(newTheme);
+    });
+}
+
+// Apply saved theme immediately to avoid flashing on load
+initTheme();
 
 // ============================================
 // Mobile Navigation
@@ -759,22 +794,25 @@ window.addEventListener('resize', debounce(() => {
 // Contact Form Mailto Handler
 // ============================================
 
-document.getElementById('sendEmailBtn').addEventListener('click', () => {
-    const name = document.getElementById('contact-name').value.trim();
-    const email = document.getElementById('contact-email').value.trim();
-    const subject = document.getElementById('contact-subject').value.trim();
-    const message = document.getElementById('contact-message').value.trim();
+const sendEmailBtn = document.getElementById('sendEmailBtn');
+if (sendEmailBtn) {
+    sendEmailBtn.addEventListener('click', () => {
+        const name = document.getElementById('contact-name').value.trim();
+        const email = document.getElementById('contact-email').value.trim();
+        const subject = document.getElementById('contact-subject').value.trim();
+        const message = document.getElementById('contact-message').value.trim();
 
-    if (!name || !email || !subject || !message) {
-        alert('Please fill in all fields: Name, Email, Subject, and Message.');
-        return;
-    }
+        if (!name || !email || !subject || !message) {
+            alert('Please fill in all fields: Name, Email, Subject, and Message.');
+            return;
+        }
 
-    const body = `Hello Harsh,%0A%0AName: ${name}%0AEmail: ${email}%0A%0AMessage:%0A${message}`;
-    const mailtoLink = `mailto:harshyjethwa2020@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        const body = `Hello Harsh,%0A%0AName: ${name}%0AEmail: ${email}%0A%0AMessage:%0A${message}`;
+        const mailtoLink = `mailto:harshyjethwa2020@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-    window.location.href = mailtoLink;
-});
+        window.location.href = mailtoLink;
+    });
+}
 
 // ============================================
 // Console Message

@@ -1,4 +1,3 @@
-```javascript
 // ============================================
 // DOM Elements
 // ============================================
@@ -11,126 +10,89 @@ const scrollTop = document.getElementById('scrollTop');
 const contactForm = document.getElementById('contactForm');
 const typingText = document.getElementById('typingText');
 const particlesCanvas = document.getElementById('particlesCanvas');
-const projectModal = document.getElementById('projectModal');
-const modalBody = document.getElementById('modalBody');
 
 // ============================================
 // Theme Management
 // ============================================
 
-function updateThemeIcon(theme) {
-    const icon = themeToggle?.querySelector('i');
-
-    if (!icon) return;
-
-    icon.className = theme === 'dark'
-        ? 'fas fa-sun'
-        : 'fas fa-moon';
-}
-
 function initTheme() {
-    let savedTheme = 'light';
-
-    try {
-        savedTheme = localStorage.getItem('theme') || 'light';
-    } catch (error) {
-        console.warn('Theme preference could not be loaded.');
-    }
-
+    const savedTheme = localStorage.getItem('theme') || 'light';
     document.documentElement.setAttribute('data-theme', savedTheme);
     updateThemeIcon(savedTheme);
 }
 
-if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-        const currentTheme = document.documentElement.getAttribute('data-theme');
-        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-
-        document.documentElement.setAttribute('data-theme', newTheme);
-
-        try {
-            localStorage.setItem('theme', newTheme);
-        } catch (error) {
-            console.warn('Theme preference could not be saved.');
-        }
-
-        updateThemeIcon(newTheme);
-    });
+function updateThemeIcon(theme) {
+    const icon = themeToggle.querySelector('i');
+    icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
 }
 
-// Initialize theme immediately to reduce theme flashing.
-initTheme();
+themeToggle.addEventListener('click', () => {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    updateThemeIcon(newTheme);
+});
 
 // ============================================
 // Mobile Navigation
 // ============================================
 
-if (mobileToggle && navLinks) {
-    mobileToggle.addEventListener('click', () => {
-        const isActive = navLinks.classList.toggle('active');
+mobileToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    mobileToggle.classList.toggle('active');
+    mobileToggle.setAttribute(
+        'aria-expanded',
+        navLinks.classList.contains('active')
+    );
+});
 
-        mobileToggle.classList.toggle('active', isActive);
-        mobileToggle.setAttribute('aria-expanded', String(isActive));
+// Close mobile menu when clicking on a link
+document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        mobileToggle.classList.remove('active');
+        mobileToggle.setAttribute('aria-expanded', 'false');
     });
-
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('active');
-            mobileToggle.classList.remove('active');
-            mobileToggle.setAttribute('aria-expanded', 'false');
-        });
-    });
-
-    document.addEventListener('click', event => {
-        if (
-            navLinks.classList.contains('active') &&
-            !navLinks.contains(event.target) &&
-            !mobileToggle.contains(event.target)
-        ) {
-            navLinks.classList.remove('active');
-            mobileToggle.classList.remove('active');
-            mobileToggle.setAttribute('aria-expanded', 'false');
-        }
-    });
-}
+});
 
 // ============================================
 // Navbar Scroll Effect
 // ============================================
 
-function updateNavbar() {
-    if (!navbar) return;
+let lastScroll = 0;
 
-    navbar.classList.toggle('scrolled', window.scrollY > 100);
-}
-
-window.addEventListener('scroll', updateNavbar, { passive: true });
+window.addEventListener('scroll', () => {
+    const currentScroll = window.pageYOffset;
+    
+    if (currentScroll > 100) {
+        navbar.classList.add('scrolled');
+    } else {
+        navbar.classList.remove('scrolled');
+    }
+    
+    lastScroll = currentScroll;
+});
 
 // ============================================
 // Smooth Scroll
 // ============================================
 
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (event) {
+    anchor.addEventListener('click', function (e) {
         const href = this.getAttribute('href');
-
-        if (!href || href === '#') {
-            event.preventDefault();
-            return;
+        if (href !== '#' && href !== '') {
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) {
+                const offsetTop = target.offsetTop - 80;
+                window.scrollTo({
+                    top: offsetTop,
+                    behavior: 'smooth'
+                });
+            }
         }
-
-        const target = document.querySelector(href);
-
-        if (!target) return;
-
-        event.preventDefault();
-
-        const offsetTop = target.getBoundingClientRect().top + window.scrollY - 80;
-
-        window.scrollTo({
-            top: Math.max(0, offsetTop),
-            behavior: 'smooth'
-        });
     });
 });
 
@@ -142,8 +104,8 @@ const roles = [
     'Computer Engineering Student',
     'Web Developer',
     'UI/UX Enthusiast',
-    'Java Developer',
-    'Python Developer'
+    'JAVA Developer',
+    'PYTHON Developer'
 ];
 
 let roleIndex = 0;
@@ -152,35 +114,32 @@ let isDeleting = false;
 let typingSpeed = 100;
 
 function typeRole() {
-    if (!typingText) return;
-
     const currentRole = roles[roleIndex];
-
+    
     if (isDeleting) {
+        typingText.textContent = currentRole.substring(0, charIndex - 1);
         charIndex--;
-        typingText.textContent = currentRole.substring(0, charIndex);
         typingSpeed = 50;
     } else {
+        typingText.textContent = currentRole.substring(0, charIndex + 1);
         charIndex++;
-        typingText.textContent = currentRole.substring(0, charIndex);
         typingSpeed = 100;
     }
-
+    
     if (!isDeleting && charIndex === currentRole.length) {
         isDeleting = true;
-        typingSpeed = 2000;
+        typingSpeed = 2000; // Pause at end
     } else if (isDeleting && charIndex === 0) {
         isDeleting = false;
         roleIndex = (roleIndex + 1) % roles.length;
-        typingSpeed = 500;
+        typingSpeed = 500; // Pause before typing next
     }
-
+    
     setTimeout(typeRole, typingSpeed);
 }
 
-if (typingText) {
-    typeRole();
-}
+// Start typing animation
+typeRole();
 
 // ============================================
 // Particles Animation
@@ -188,98 +147,85 @@ if (typingText) {
 
 function initParticles() {
     const canvas = particlesCanvas;
-
-    if (!canvas) return;
-
     const ctx = canvas.getContext('2d');
-
-    if (!ctx) return;
-
-    const prefersReducedMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-    ).matches;
-
-    if (prefersReducedMotion) return;
-
-    let particles = [];
-    let animationId;
-    let canvasWidth = 0;
-    let canvasHeight = 0;
-
-    const isMobile = window.matchMedia('(max-width: 768px)').matches;
-    const particleCount = isMobile ? 30 : 60;
-    const connectionDistance = 120;
-
+    
+    // Set canvas size
+    function resizeCanvas() {
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    
+    // Particle class
     class Particle {
         constructor() {
-            this.x = Math.random() * canvasWidth;
-            this.y = Math.random() * canvasHeight;
-            this.size = Math.random() * 2 + 1;
-            this.speedX = Math.random() * 0.8 - 0.4;
-            this.speedY = Math.random() * 0.8 - 0.4;
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.size = Math.random() * 3 + 1;
+            this.speedX = Math.random() * 1 - 0.5;
+            this.speedY = Math.random() * 1 - 0.5;
             this.opacity = Math.random() * 0.5 + 0.2;
         }
-
+        
         update() {
             this.x += this.speedX;
             this.y += this.speedY;
-
-            if (this.x > canvasWidth || this.x < 0) {
-                this.speedX *= -1;
+            
+            if (this.x > canvas.width || this.x < 0) {
+                this.speedX = -this.speedX;
             }
-
-            if (this.y > canvasHeight || this.y < 0) {
-                this.speedY *= -1;
+            if (this.y > canvas.height || this.y < 0) {
+                this.speedY = -this.speedY;
             }
         }
-
+        
         draw() {
             const theme = document.documentElement.getAttribute('data-theme');
-            const color = theme === 'dark'
-                ? '230, 238, 243'
-                : '10, 10, 10';
-
+            const color = theme === 'dark' ? '230, 238, 243' : '10, 10, 10';
+            
             ctx.fillStyle = `rgba(${color}, ${this.opacity})`;
             ctx.beginPath();
             ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
             ctx.fill();
         }
     }
-
-    function resizeCanvas() {
-        const rect = canvas.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-        canvasWidth = rect.width;
-        canvasHeight = rect.height;
-
-        canvas.width = canvasWidth * dpr;
-        canvas.height = canvasHeight * dpr;
-
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        particles = Array.from(
-            { length: particleCount },
-            () => new Particle()
-        );
+    
+    // Create particles
+    const particles = [];
+    const particleCount = 80;
+    
+    for (let i = 0; i < particleCount; i++) {
+        particles.push(new Particle());
     }
-
+    
+    // Animation loop
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        particles.forEach(particle => {
+            particle.update();
+            particle.draw();
+        });
+        
+        // Connect particles
+        connectParticles();
+        
+        requestAnimationFrame(animate);
+    }
+    
     function connectParticles() {
         const theme = document.documentElement.getAttribute('data-theme');
-        const color = theme === 'dark'
-            ? '230, 238, 243'
-            : '10, 10, 10';
-
+        const color = theme === 'dark' ? '230, 238, 243' : '10, 10, 10';
+        
         for (let i = 0; i < particles.length; i++) {
             for (let j = i + 1; j < particles.length; j++) {
                 const dx = particles[i].x - particles[j].x;
                 const dy = particles[i].y - particles[j].y;
                 const distance = Math.sqrt(dx * dx + dy * dy);
-
-                if (distance < connectionDistance) {
-                    const opacity =
-                        (1 - distance / connectionDistance) * 0.2;
-
+                
+                if (distance < 120) {
+                    const opacity = (1 - distance / 120) * 0.2;
                     ctx.strokeStyle = `rgba(${color}, ${opacity})`;
                     ctx.lineWidth = 1;
                     ctx.beginPath();
@@ -290,40 +236,11 @@ function initParticles() {
             }
         }
     }
-
-    function animate() {
-        ctx.clearRect(0, 0, canvasWidth, canvasHeight);
-
-        particles.forEach(particle => {
-            particle.update();
-            particle.draw();
-        });
-
-        connectParticles();
-
-        animationId = requestAnimationFrame(animate);
-    }
-
-    resizeCanvas();
-
-    const resizeObserver = new ResizeObserver(() => {
-        resizeCanvas();
-    });
-
-    resizeObserver.observe(canvas);
-
-    document.addEventListener('visibilitychange', () => {
-        if (document.hidden) {
-            cancelAnimationFrame(animationId);
-        } else {
-            cancelAnimationFrame(animationId);
-            animate();
-        }
-    });
-
+    
     animate();
 }
 
+// Initialize particles
 initParticles();
 
 // ============================================
@@ -332,49 +249,23 @@ initParticles();
 
 function animateSkills() {
     const skillItems = document.querySelectorAll('.skill-item');
-
-    if (!skillItems.length) return;
-
-    if (!('IntersectionObserver' in window)) {
-        skillItems.forEach(item => {
-            const progressBar = item.querySelector('.skill-progress');
-
-            if (progressBar) {
-                progressBar.style.width =
-                    `${getValidProgress(progressBar)}%`;
-            }
-        });
-
-        return;
-    }
-
-    const observer = new IntersectionObserver(entries => {
+    
+    const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-
-            const progressBar = entry.target.querySelector('.skill-progress');
-
-            if (progressBar) {
-                const progress = getValidProgress(progressBar);
-
+            if (entry.isIntersecting) {
+                const progressBar = entry.target.querySelector('.skill-progress');
+                const progress = progressBar.getAttribute('data-progress');
+                
                 setTimeout(() => {
-                    progressBar.style.width = `${progress}%`;
+                    progressBar.style.width = progress + '%';
                 }, 200);
+                
+                observer.unobserve(entry.target);
             }
-
-            observer.unobserve(entry.target);
         });
     }, { threshold: 0.5 });
-
+    
     skillItems.forEach(item => observer.observe(item));
-}
-
-function getValidProgress(progressBar) {
-    const value = Number(progressBar.getAttribute('data-progress'));
-
-    if (!Number.isFinite(value)) return 0;
-
-    return Math.min(100, Math.max(0, value));
 }
 
 animateSkills();
@@ -388,39 +279,40 @@ const projectCards = document.querySelectorAll('.project-card');
 
 filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-        filterBtns.forEach(button => {
-            button.classList.remove('active');
-            button.setAttribute('aria-pressed', 'false');
-        });
-
+        // Remove active class from all buttons
+        filterBtns.forEach(b => b.classList.remove('active'));
+        // Add active class to clicked button
         btn.classList.add('active');
-        btn.setAttribute('aria-pressed', 'true');
-
-        const filter = (btn.getAttribute('data-filter') || 'all').toLowerCase();
-
+        
+        const filter = btn.getAttribute('data-filter');
+        
+        // Filter projects
         projectCards.forEach(card => {
-            const categories = (card.getAttribute('data-category') || '')
-                .toLowerCase()
-                .split(/\s+/)
-                .filter(Boolean);
+            const categories = card.getAttribute('data-category').toLowerCase().split(' ');
+            const filterMatch = filter === 'all' || categories.includes(filter.toLowerCase());
 
-            const isVisible =
-                filter === 'all' || categories.includes(filter);
-
-            card.classList.toggle('hidden', !isVisible);
-            card.style.display = isVisible ? '' : 'none';
+            if (filterMatch) {
+                card.classList.remove('hidden');
+                card.style.display = 'block';
+            } else {
+                card.classList.add('hidden');
+                card.style.display = 'none';
+            }
         });
     });
 });
 
 // ============================================
-// Project Details
+// Project Modal
 // ============================================
+
+const projectModal = document.getElementById('projectModal');
+const modalBody = document.getElementById('modalBody');
 
 const projectDetails = {
     'qr-project': {
         title: 'QR Code Scanner & Generator',
-        description: 'A Java-based application that allows users to scan existing QR codes and generate new ones. It features a graphical interface built with Java Swing and uses the ZXing library for QR code processing.',
+        description: 'A comprehensive Java-based application that allows users to scan existing QR codes and generate new ones. The application features a modern GUI built with Java Swing and uses the ZXing library for QR code processing.',
         image: 'scanify.png',
         features: [
             'Scan QR codes from images or camera',
@@ -434,133 +326,120 @@ const projectDetails = {
         github: 'https://github.com/jethwa76/Scanify',
         demo: 'https://jethwa76.github.io/Scanify/'
     },
-
     'snake game': {
-        title: 'Snake Game',
-        description: 'An interactive and responsive Snake Game built to provide an enjoyable gaming experience. Players control the snake to collect food, grow in length, and achieve a high score while avoiding collisions.',
-        image: 'snake game.png',
-        features: [
-            'Smooth and responsive snake movement',
-            'Dynamic food generation system',
-            'Real-time score tracking',
-            'Game over and restart functionality',
-            'Keyboard controls for intuitive gameplay',
-            'Clean and user-friendly game interface'
-        ],
-        techStack: ['HTML', 'CSS', 'JavaScript'],
-        github: 'https://github.com/jethwa76/Snake-game',
-        demo: 'https://jethwa76.github.io/Snake-game/'
+    title: 'Snake Game',
+    description: 'An interactive and visually engaging Snake Game built to provide an enjoyable and responsive gaming experience. Players control the snake to collect food, grow in length, and achieve the highest possible score while avoiding collisions.',
+    image: 'snake game.png',
+    features: [
+        'Smooth and responsive snake movement',
+        'Dynamic food generation system',
+        'Real-time score tracking',
+        'Game over and restart functionality',
+        'Keyboard controls for intuitive gameplay',
+        'Clean and user-friendly game interface'
+    ],
+    techStack: ['HTML', 'CSS', 'JavaScript'],
+    github: 'https://github.com/jethwa76/Snake-game',
+    demo: 'https://jethwa76.github.io/Snake-game/'
     },
-
-    // The HTML calls openProjectModal('tasknest').
-    // This key intentionally matches that existing HTML ID.
-    'tasknest': {
-        title: 'Taskflow',
-        description: 'Taskflow is a modern and responsive To-Do productivity web application designed to help students and professionals organize, track, and manage daily tasks. It features task management, priority handling, and a clean interface.',
-        image: 'taskflow.png',
-        features: [
-            'Add, edit, and delete tasks',
-            'Priority levels for task management',
-            'Task status updates',
-            'Search and filter functionality',
-            'LocalStorage data persistence',
-            'Responsive UI/UX design',
-            'Dark mode ready interface',
-            'Smooth interactions and animations'
-        ],
-        techStack: ['HTML', 'CSS', 'JavaScript'],
-        github: 'https://github.com/jethwa76/Taskflow',
-        demo: 'https://taskflow-2-jikw.onrender.com'
-    },
-
-    'calcxpert': {
-        title: 'CalcXpert - Advanced Calculator',
-        description: 'A modern and responsive calculator web application designed for fast and accurate mathematical calculations. It features real-time evaluation and a clean user interface.',
-        image: 'calcxpert.png',
-        features: [
-            'Basic arithmetic operations',
-            'Real-time calculation updates',
-            'Keyboard input support',
-            'Clear and delete functionality',
-            'Error handling for invalid expressions',
-            'Responsive UI/UX design',
-            'Dark mode ready interface',
-            'Smooth button animations'
-        ],
-        techStack: ['HTML', 'CSS', 'JavaScript'],
-        github: 'https://github.com/jethwa76/CalcXpert',
-        demo: 'https://jethwa76.github.io/CalcXpert/'
-    },
-
-    'travelloop': {
-        title: 'TravelLoop Web App',
-        description: 'TravelLoop is a full-stack travel management web application designed to help users explore destinations, plan trips, manage itineraries, and organize travel experiences.',
-        image: 'travelloop.png',
-        features: [
-            'User registration and authentication',
-            'Destination search and exploration',
-            'Personalized trip planning',
-            'Travel package and booking management',
-            'Hotel and transportation booking modules',
-            'Favorite destinations and trip history',
-            'Reviews and rating system',
-            'Responsive UI/UX design',
-            'Secure authentication and data handling'
-        ],
-        techStack: [
-            'React.js',
-            'Node.js',
-            'Express.js',
-            'MongoDB',
-            'JWT',
-            'Google Maps API',
-            'Cloudinary'
-        ],
-        github: 'https://github.com/jethwa76/travelloop',
-        demo: 'https://traveloop-one.vercel.app/'
-    }
+    'taskflow': {
+    title: 'Taskflow',
+    description: 'Taskflow is a modern and responsive To-Do productivity web application designed to help students and professionals efficiently organize, track, and manage daily tasks. It features smart task management, priority handling, and a clean UI/UX that enhances focus and workflow.',
+    image: 'taskflow.png',
+    features: [
+        'Add, edit, and delete tasks seamlessly',
+        'Priority levels for better task management',
+        'Real-time task status updates',
+        'Search and filter functionality',
+        'LocalStorage data persistence',
+        'Responsive and modern UI/UX design',
+        'Dark mode ready interface',
+        'Smooth micro-interactions and animations'
+    ],
+    techStack: ['HTML', 'CSS', 'JavaScript'],
+    github: 'https://github.com/jethwa76/Taskflow',
+    demo: 'https://taskflow-2-jikw.onrender.com'
+},
+'calcxpert': {
+    title: 'Advanced Calculator',
+    description: 'Advanced Calculator is a modern and responsive web application designed to help students and professionals perform fast and accurate mathematical calculations. It features real-time evaluation and a clean UI/UX that ensures smooth and efficient usage.',
+    image: 'calcxpert.png',
+    features: [
+        'Perform basic arithmetic operations seamlessly',
+        'Real-time calculation updates',
+        'Keyboard input support for faster usage',
+        'Clear and delete functionality',
+        'Error handling for invalid expressions',
+        'Responsive and modern UI/UX design',
+        'Dark mode ready interface',
+        'Smooth button animations and interactions'
+    ],
+    techStack: ['HTML', 'CSS', 'JavaScript'],
+    github: 'https://github.com/jethwa76/CalcXpert',
+    demo: 'https://jethwa76.github.io/CalcXpert/'
+},
+'certificate-showcase': {
+    title: 'Certificate Showcase Website',
+    description: 'Certificate Showcase Website is a modern and responsive portfolio platform designed to display and organize professional certificates and achievements. It provides an elegant interface with interactive certificate cards, category-based filtering, and a premium UI/UX experience.',
+    image: 'certificate-showcase.png',
+    features: [
+        'Display certificates in a modern card-based layout',
+        'Category-based certificate filtering',
+        'Interactive certificate preview system',
+        'Responsive design for desktop, tablet, and mobile',
+        'Premium glassmorphism UI design',
+        'Smooth animations and hover effects',
+        'Organized achievement showcase',
+        'Easy navigation and user-friendly interface'
+    ],
+    techStack: [
+        'HTML5',
+        'CSS3',
+        'JavaScript',
+        'UI/UX',
+        'Responsive Design'
+    ],
+    github: 'YOUR_GITHUB_LINK',
+    demo: 'YOUR_LIVE_DEMO_LINK'
+},
+'travelloop': {
+    title: 'TravelLoop Web App',
+    description: 'TravelLoop is a full-stack travel management web application designed to help users explore destinations, plan trips, manage bookings, and create personalized travel experiences. It provides an interactive interface with modern features for seamless travel planning.',
+    image: 'travelloop.png',
+    features: [
+        'User registration and secure authentication',
+        'Destination search and exploration',
+        'Personalized trip planning',
+        'Travel package and booking management',
+        'Hotel and transportation booking modules',
+        'Favorite destinations and trip history',
+        'Reviews and rating system',
+        'Responsive and modern UI/UX design',
+        'Secure data handling with authentication'
+    ],
+    techStack: [
+        'React.js',
+        'Node.js',
+        'Express.js',
+        'MongoDB',
+        'JWT',
+        'Google Maps API',
+        'Cloudinary'
+    ],
+    github: 'https://github.com/jethwa76/travelloop.git',
+    demo: 'https://traveloop-one.vercel.app/'
+}
 };
 
-// ============================================
-// Project Modal
-// ============================================
-
-let previousFocusedElement = null;
-
 function openProjectModal(projectId) {
-    if (!projectModal || !modalBody) return;
-
     const project = projectDetails[projectId];
-
-    if (!project) {
-        console.error(`Project details not found: ${projectId}`);
-        return;
-    }
-
-    previousFocusedElement = document.activeElement;
-
-    const safeImage = encodeURI(project.image);
-
+    
     modalBody.innerHTML = `
-        <img
-            src="${safeImage}"
-            alt="${project.title}"
-            loading="lazy"
-            style="width: 100%; border-radius: 1rem; margin-bottom: 2rem;"
-        >
-
-        <h2 style="font-size: 2rem; margin-bottom: 1rem; color: var(--text-primary);">
-            ${project.title}
-        </h2>
-
-        <p style="color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.8;">
-            ${project.description}
-        </p>
-
-        <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">
-            Key Features
-        </h3>
-
+        <img src="${project.image}" alt="${project.title}" style="width: 100%; border-radius: 1rem; margin-bottom: 2rem;">
+        <h2 style="font-size: 2rem; margin-bottom: 1rem; color: var(--text-primary);">${project.title}</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.8;">${project.description}</p>
+        
+        <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">Key Features</h3>
         <ul style="list-style: none; padding: 0; margin-bottom: 2rem;">
             ${project.features.map(feature => `
                 <li style="padding: 0.5rem 0; color: var(--text-secondary); display: flex; align-items: start; gap: 0.75rem;">
@@ -569,104 +448,44 @@ function openProjectModal(projectId) {
                 </li>
             `).join('')}
         </ul>
-
-        <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">
-            Tech Stack
-        </h3>
-
+        
+        <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">Tech Stack</h3>
         <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem;">
             ${project.techStack.map(tech => `
                 <span class="tag">${tech}</span>
             `).join('')}
         </div>
-
+        
         <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-            <a
-                href="${project.demo}"
-                class="btn btn-primary"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
+            <a href="${project.demo}" class="btn btn-primary">
                 <i class="fas fa-external-link-alt"></i> Live Demo
             </a>
-
-            <a
-                href="${project.github}"
-                class="btn btn-outline"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
+            <a href="${project.github}" class="btn btn-outline">
                 <i class="fab fa-github"></i> View Code
             </a>
         </div>
     `;
-
+    
     projectModal.classList.add('active');
-    projectModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-
-    const closeButton = projectModal.querySelector('.modal-close');
-
-    if (closeButton) {
-        closeButton.focus();
-    }
 }
 
 function closeProjectModal() {
-    if (!projectModal) return;
-
     projectModal.classList.remove('active');
-    projectModal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
+    document.body.style.overflow = 'auto';
+}
 
-    if (previousFocusedElement) {
-        previousFocusedElement.focus();
-        previousFocusedElement = null;
+// Close modal when clicking outside
+projectModal.addEventListener('click', (e) => {
+    if (e.target === projectModal) {
+        closeProjectModal();
     }
-}
+});
 
-if (projectModal) {
-    projectModal.addEventListener('click', event => {
-        if (event.target === projectModal) {
-            closeProjectModal();
-        }
-    });
-
-    projectModal.addEventListener('keydown', event => {
-        if (!projectModal.classList.contains('active')) return;
-
-        if (event.key !== 'Tab') return;
-
-        const focusableElements = projectModal.querySelectorAll(
-            'button:not([disabled]), a[href], input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
-        );
-
-        if (!focusableElements.length) return;
-
-        const firstElement = focusableElements[0];
-        const lastElement = focusableElements[focusableElements.length - 1];
-
-        if (event.shiftKey && document.activeElement === firstElement) {
-            event.preventDefault();
-            lastElement.focus();
-        } else if (!event.shiftKey && document.activeElement === lastElement) {
-            event.preventDefault();
-            firstElement.focus();
-        }
-    });
-}
-
-document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-        if (projectModal?.classList.contains('active')) {
-            closeProjectModal();
-        }
-
-        if (navLinks?.classList.contains('active')) {
-            navLinks.classList.remove('active');
-            mobileToggle?.classList.remove('active');
-            mobileToggle?.setAttribute('aria-expanded', 'false');
-        }
+// Close modal with Escape key
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && projectModal.classList.contains('active')) {
+        closeProjectModal();
     }
 });
 
@@ -674,312 +493,293 @@ document.addEventListener('keydown', event => {
 // Contact Form Validation & Submission
 // ============================================
 
-if (contactForm) {
-    contactForm.addEventListener('submit', async event => {
-        event.preventDefault();
+contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
 
-        const nameInput = document.getElementById('name');
-        const emailInput = document.getElementById('email');
-        const subjectInput = document.getElementById('subject');
-        const messageInput = document.getElementById('message');
+    // Get form values
+    const name = document.getElementById('name').value.trim();
+    const senderEmail = document.getElementById('email').value.trim();
+    const subject = document.getElementById('subject').value.trim();
+    const message = document.getElementById('message').value.trim();
+    const honeypot = contactForm.querySelector('[name="honeypot"]').value;
+
+    // Clear previous errors
+    document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+
+    // Validation
+    let isValid = true;
+
+    if (name.length < 2) {
+        document.getElementById('nameError').textContent = 'Please enter a valid name (at least 2 characters)';
+        isValid = false;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(senderEmail)) {
+        document.getElementById('emailError').textContent = 'Please enter a valid email address';
+        isValid = false;
+    }
+
+    if (subject.length < 3) {
+        document.getElementById('subjectError').textContent = 'Please enter a subject (at least 3 characters)';
+        isValid = false;
+    }
+
+    if (message.length < 10) {
+        document.getElementById('messageError').textContent = 'Please enter a message (at least 10 characters)';
+        isValid = false;
+    }
+
+    // Check honeypot (spam protection)
+    if (honeypot !== '') {
+        isValid = false;
+    }
+
+    if (!isValid) return;
+
+    // Show loading state
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    const originalBtnText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Opening Email...';
+    submitBtn.disabled = true;
+
+    try {
+        // Create email body with sender info - emails will go to harshyjethwa2020@gmail.com
+        const emailBody = `Hello Harsh,%0A%0AFrom: ${name}%0AEmail: ${senderEmail}%0A%0ASubject: ${subject}%0A%0AMessage:%0A${message}%0A%0A---%0ASent from your portfolio website`;
+        
+        // Encode the subject and body for mailto
+        const encodedSubject = encodeURIComponent(subject);
+        const encodedBody = encodeURIComponent(emailBody.replace(/%0A/g, '\n'));
+        
+        // Create mailto link - emails will go to harshyjethwa2020@gmail.com
+        const mailtoLink = `mailto:harshyjethwa2020@gmail.com?subject=${encodedSubject}&body=${encodedBody}`;
+        
+        // Open default email client
+        window.location.href = mailtoLink;
+        
+        // Show success message
         const formStatus = document.getElementById('formStatus');
+        formStatus.innerHTML = '<i class="fas fa-check-circle"></i> Your email client should open. If not, please <a href="mailto:harshyjethwa2020@gmail.com" style="color: inherit; text-decoration: underline;">click here</a> to send an email.';
+        formStatus.className = 'form-status success';
 
-        if (
-            !nameInput ||
-            !emailInput ||
-            !subjectInput ||
-            !messageInput ||
-            !formStatus
-        ) {
-            console.error('Contact form elements are missing.');
-            return;
-        }
+        // Reset form
+        contactForm.reset();
 
-        const name = nameInput.value.trim();
-        const senderEmail = emailInput.value.trim();
-        const subject = subjectInput.value.trim();
-        const message = messageInput.value.trim();
+        // Hide success message after 8 seconds
+        setTimeout(() => {
+            formStatus.textContent = '';
+            formStatus.className = 'form-status';
+        }, 8000);
 
-        const honeypot = contactForm.querySelector('[name="honeypot"]');
-
-        // Clear previous errors.
-        document.querySelectorAll('.error-message').forEach(element => {
-            element.textContent = '';
-        });
-
-        formStatus.textContent = '';
-        formStatus.className = 'form-status';
-
-        let isValid = true;
-
-        if (name.length < 2) {
-            document.getElementById('nameError').textContent =
-                'Please enter a valid name (at least 2 characters).';
-
-            isValid = false;
-        }
-
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-        if (!emailRegex.test(senderEmail)) {
-            document.getElementById('emailError').textContent =
-                'Please enter a valid email address.';
-
-            isValid = false;
-        }
-
-        if (subject.length < 3) {
-            document.getElementById('subjectError').textContent =
-                'Please enter a subject (at least 3 characters).';
-
-            isValid = false;
-        }
-
-        if (message.length < 10) {
-            document.getElementById('messageError').textContent =
-                'Please enter a message (at least 10 characters).';
-
-            isValid = false;
-        }
-
-        if (honeypot && honeypot.value.trim() !== '') {
-            return;
-        }
-
-        if (!isValid) return;
-
-        const submitBtn = contactForm.querySelector(
-            'button[type="submit"]'
-        );
-
-        if (!submitBtn) return;
-
-        const originalBtnText = submitBtn.innerHTML;
-
-        submitBtn.disabled = true;
-        submitBtn.innerHTML =
-            '<i class="fas fa-spinner fa-spin"></i> Opening Email...';
-
-        try {
-            // Build a normal text email body.
-            const emailBody =
-                `Hello Harsh,\n\n` +
-                `From: ${name}\n` +
-                `Email: ${senderEmail}\n\n` +
-                `Subject: ${subject}\n\n` +
-                `Message:\n${message}\n\n` +
-                `Sent from your portfolio website.`;
-
-            // Encode the body exactly once.
-            const mailtoLink =
-                `mailto:harshyjethwa2020@gmail.com` +
-                `?subject=${encodeURIComponent(subject)}` +
-                `&body=${encodeURIComponent(emailBody)}`;
-
-            // Open the visitor's default email application.
-            window.location.href = mailtoLink;
-
-            formStatus.textContent =
-                'Your email application should open with your message. ' +
-                'Please send the email from your email application.';
-
-            formStatus.className = 'form-status success';
-
-            // Do not reset the form automatically.
-            // This lets the visitor retry if their email application does not open.
-
-        } catch (error) {
-            console.error('Contact form error:', error);
-
-            formStatus.textContent =
-                'Unable to open your email application. ' +
-                'Please email harshyjethwa2020@gmail.com directly.';
-
-            formStatus.className = 'form-status error';
-
-        } finally {
-            submitBtn.innerHTML = originalBtnText;
-            submitBtn.disabled = false;
-        }
-    });
-}
+    } catch (error) {
+        // If mailto fails, show fallback message
+        const formStatus = document.getElementById('formStatus');
+        formStatus.innerHTML = 'Please <a href="mailto:harshyjethwa2020@gmail.com" style="color: inherit; text-decoration: underline;">click here</a> to send me an email directly.';
+        formStatus.className = 'form-status error';
+        console.error('Email error:', error);
+    } finally {
+        // Reset button
+        submitBtn.innerHTML = originalBtnText;
+        submitBtn.disabled = false;
+    }
+});
 
 // ============================================
 // Scroll to Top Button
 // ============================================
 
-function updateScrollTop() {
-    if (!scrollTop) return;
-
-    scrollTop.classList.toggle('visible', window.scrollY > 300);
-}
-
-window.addEventListener('scroll', updateScrollTop, { passive: true });
-
-if (scrollTop) {
-    scrollTop.addEventListener('click', () => {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-    });
-}
-
-// ============================================
-// Intersection Observer for Section Animations
-// ============================================
-
-function initSectionAnimations() {
-    const sections = document.querySelectorAll('.section');
-
-    if (!sections.length) return;
-
-    if (
-        !('IntersectionObserver' in window) ||
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-        return;
+window.addEventListener('scroll', () => {
+    if (window.pageYOffset > 300) {
+        scrollTop.classList.add('visible');
+    } else {
+        scrollTop.classList.remove('visible');
     }
+});
 
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
+scrollTop.addEventListener('click', () => {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+});
 
+// ============================================
+// Intersection Observer for Animations
+// ============================================
+
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
             entry.target.style.opacity = '1';
             entry.target.style.transform = 'translateY(0)';
-
-            observer.unobserve(entry.target);
-        });
-    }, {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
+        }
     });
+}, observerOptions);
 
-    sections.forEach(section => {
-        section.style.opacity = '0';
-        section.style.transform = 'translateY(30px)';
-        section.style.transition =
-            'opacity 0.6s ease, transform 0.6s ease';
-
-        observer.observe(section);
-    });
-}
-
-initSectionAnimations();
+// Observe all sections for fade-in animation
+document.querySelectorAll('.section').forEach(section => {
+    section.style.opacity = '0';
+    section.style.transform = 'translateY(30px)';
+    section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(section);
+});
 
 // ============================================
 // Active Navigation Link on Scroll
 // ============================================
 
-function updateActiveNavigation() {
+window.addEventListener('scroll', () => {
     const sections = document.querySelectorAll('section[id]');
-    const scrollPosition = window.scrollY + 120;
-
-    let currentSection = '';
-
+    const scrollY = window.pageYOffset;
+    
     sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionBottom = sectionTop + section.offsetHeight;
-
-        if (
-            scrollPosition >= sectionTop &&
-            scrollPosition < sectionBottom
-        ) {
-            currentSection = section.id;
+        const sectionHeight = section.offsetHeight;
+        const sectionTop = section.offsetTop - 100;
+        const sectionId = section.getAttribute('id');
+        const navLink = document.querySelector(`.nav-link[href="#${sectionId}"]`);
+        
+        if (navLink && scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            navLink.classList.add('active');
         }
     });
-
-    document.querySelectorAll('.nav-link').forEach(link => {
-        const isActive =
-            link.getAttribute('href') === `#${currentSection}`;
-
-        link.classList.toggle('active', isActive);
-    });
-}
-
-window.addEventListener('scroll', updateActiveNavigation, {
-    passive: true
 });
 
 // ============================================
 // Timeline Progress Animation
 // ============================================
 
-function initTimelineAnimation() {
-    const progressTimeline = document.querySelector('.progress-timeline');
+const timelineObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const progressBar = entry.target.querySelector('.timeline-progress');
+            if (progressBar) {
+                const width = progressBar.style.width;
+                progressBar.style.width = '0%';
+                setTimeout(() => {
+                    progressBar.style.width = width;
+                }, 200);
+            }
+            timelineObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.5 });
 
-    if (!progressTimeline) return;
-
-    const progressBar = progressTimeline.querySelector('.timeline-progress');
-
-    if (!progressBar) return;
-
-    const targetWidth = progressBar.style.width || '75%';
-
-    if (!('IntersectionObserver' in window)) return;
-
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-
-            progressBar.style.width = '0%';
-
-            requestAnimationFrame(() => {
-                progressBar.style.width = targetWidth;
-            });
-
-            observer.unobserve(entry.target);
-        });
-    }, { threshold: 0.5 });
-
-    observer.observe(progressTimeline);
+const progressTimeline = document.querySelector('.progress-timeline');
+if (progressTimeline) {
+    timelineObserver.observe(progressTimeline);
 }
 
-initTimelineAnimation();
-
 // ============================================
-// Image Loading
+// Prevent Default on Hash Links
 // ============================================
 
-function initLazyImages() {
+document.querySelectorAll('a[href="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+    });
+});
+
+// ============================================
+// Initialize Everything on Load
+// ============================================
+
+window.addEventListener('load', () => {
+    initTheme();
+    
+    // Add loaded class to body for animations
+    document.body.classList.add('loaded');
+    
+    // Preload images for better UX
     const images = document.querySelectorAll('img[data-src]');
-
     images.forEach(img => {
         img.src = img.dataset.src;
         img.removeAttribute('data-src');
     });
+});
+
+// ============================================
+// Accessibility: Focus Management
+// ============================================
+
+// Trap focus in modal
+projectModal.addEventListener('keydown', (e) => {
+    if (!projectModal.classList.contains('active')) return;
+    
+    if (e.key === 'Tab') {
+        const focusableElements = projectModal.querySelectorAll(
+            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+        
+        if (e.shiftKey) {
+            if (document.activeElement === firstElement) {
+                lastElement.focus();
+                e.preventDefault();
+            }
+        } else {
+            if (document.activeElement === lastElement) {
+                firstElement.focus();
+                e.preventDefault();
+            }
+        }
+    }
+});
+
+// ============================================
+// Performance: Debounce Resize Events
+// ============================================
+
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
 }
 
+window.addEventListener('resize', debounce(() => {
+    // Handle any resize-specific logic here
+    console.log('Window resized');
+}, 250));
+
 // ============================================
-// Initialize on Page Load
+// Contact Form Mailto Handler
 // ============================================
 
-window.addEventListener('load', () => {
-    document.body.classList.add('loaded');
+document.getElementById('sendEmailBtn').addEventListener('click', () => {
+    const name = document.getElementById('contact-name').value.trim();
+    const email = document.getElementById('contact-email').value.trim();
+    const subject = document.getElementById('contact-subject').value.trim();
+    const message = document.getElementById('contact-message').value.trim();
 
-    initLazyImages();
+    if (!name || !email || !subject || !message) {
+        alert('Please fill in all fields: Name, Email, Subject, and Message.');
+        return;
+    }
 
-    updateNavbar();
-    updateScrollTop();
-    updateActiveNavigation();
+    const body = `Hello Harsh,%0A%0AName: ${name}%0AEmail: ${email}%0A%0AMessage:%0A${message}`;
+    const mailtoLink = `mailto:harshyjethwa2020@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    window.location.href = mailtoLink;
 });
 
 // ============================================
 // Console Message
 // ============================================
 
-console.log(
-    '%cHello there!',
-    'font-size: 20px; font-weight: bold; color: #0F62FE;'
-);
-
-console.log(
-    '%cInterested in the code? Check out my GitHub!',
-    'font-size: 14px; color: #00BFA6;'
-);
-
-console.log(
-    '%chttps://github.com/jethwa76',
-    'font-size: 12px; color: #5A5A5A;'
-);
-```
+console.log('%c👋 Hello there!', 'font-size: 20px; font-weight: bold; color: #0F62FE;');
+console.log('%cInterested in the code? Check out my GitHub!', 'font-size: 14px; color: #00BFA6;');
+console.log('%chttps://github.com/yourusername', 'font-size: 12px; color: #5A5A5A;');

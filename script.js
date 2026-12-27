@@ -586,99 +586,245 @@ document.addEventListener('keydown', (e) => {
 });
 
 // ============================================
-// Contact Form Validation & Submission
+// Contact Form Validation & EmailJS Submission
 // ============================================
 
-contactForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
+const CONTACT_RECIPIENT = 'harshyjethwa2020@gmail.com';
+let isContactSubmitting = false;
+let formStatusTimeoutId = null;
 
-    // Get form values
-    const name = document.getElementById('name').value.trim();
-    const senderEmail = document.getElementById('email').value.trim();
-    const subject = document.getElementById('subject').value.trim();
-    const message = document.getElementById('message').value.trim();
-    const honeypot = contactForm.querySelector('[name="honeypot"]').value;
+function getEmailJSConfig() {
+    const config = window.EMAILJS_CONFIG || {};
+    return {
+        serviceId: typeof config.VITE_EMAILJS_SERVICE_ID === 'string'
+            ? config.VITE_EMAILJS_SERVICE_ID.trim()
+            : '',
+        templateId: typeof config.VITE_EMAILJS_TEMPLATE_ID === 'string'
+            ? config.VITE_EMAILJS_TEMPLATE_ID.trim()
+            : '',
+        publicKey: typeof config.VITE_EMAILJS_PUBLIC_KEY === 'string'
+            ? config.VITE_EMAILJS_PUBLIC_KEY.trim()
+            : ''
+    };
+}
 
-    // Clear previous errors
-    document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+function setFieldError(inputEl, errorEl, message) {
+    if (errorEl) {
+        errorEl.textContent = message;
+    }
+    if (inputEl) {
+        if (message) {
+            inputEl.setAttribute('aria-invalid', 'true');
+        } else {
+            inputEl.removeAttribute('aria-invalid');
+        }
+    }
+}
 
-    // Validation
-    let isValid = true;
+function setFormStatus(statusEl, type, iconClass, message) {
+    if (!statusEl) return;
 
-    if (name.length < 2) {
-        document.getElementById('nameError').textContent = 'Please enter a valid name (at least 2 characters)';
-        isValid = false;
+    if (formStatusTimeoutId) {
+        clearTimeout(formStatusTimeoutId);
+        formStatusTimeoutId = null;
     }
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(senderEmail)) {
-        document.getElementById('emailError').textContent = 'Please enter a valid email address';
-        isValid = false;
+    statusEl.textContent = '';
+
+    if (!type || !message) {
+        statusEl.className = 'form-status';
+        return;
     }
 
-    if (subject.length < 3) {
-        document.getElementById('subjectError').textContent = 'Please enter a subject (at least 3 characters)';
-        isValid = false;
+    statusEl.className = `form-status ${type}`;
+
+    if (iconClass) {
+        const icon = document.createElement('i');
+        icon.className = iconClass;
+        icon.setAttribute('aria-hidden', 'true');
+        statusEl.appendChild(icon);
     }
 
-    if (message.length < 10) {
-        document.getElementById('messageError').textContent = 'Please enter a message (at least 10 characters)';
-        isValid = false;
-    }
+    const text = document.createElement('span');
+    text.textContent = message;
+    statusEl.appendChild(text);
+}
 
-    // Check honeypot (spam protection)
-    if (honeypot !== '') {
-        isValid = false;
-    }
-
-    if (!isValid) return;
-
-    // Show loading state
+if (contactForm) {
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const subjectInput = document.getElementById('subject');
+    const messageInput = document.getElementById('message');
+    const formStatus = document.getElementById('formStatus');
     const submitBtn = contactForm.querySelector('button[type="submit"]');
-    const originalBtnText = submitBtn.innerHTML;
-    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Opening Email...';
-    submitBtn.disabled = true;
 
-    try {
-        // Create email body with sender info - emails will go to harshyjethwa2020@gmail.com
-        const emailBody = `Hello Harsh,%0A%0AFrom: ${name}%0AEmail: ${senderEmail}%0A%0ASubject: ${subject}%0A%0AMessage:%0A${message}%0A%0A---%0ASent from your portfolio website`;
-        
-        // Encode the subject and body for mailto
-        const encodedSubject = encodeURIComponent(subject);
-        const encodedBody = encodeURIComponent(emailBody.replace(/%0A/g, '\n'));
-        
-        // Create mailto link - emails will go to harshyjethwa2020@gmail.com
-        const mailtoLink = `mailto:harshyjethwa2020@gmail.com?subject=${encodedSubject}&body=${encodedBody}`;
-        
-        // Open default email client
-        window.location.href = mailtoLink;
-        
-        // Show success message
-        const formStatus = document.getElementById('formStatus');
-        formStatus.innerHTML = '<i class="fas fa-check-circle"></i> Your email client should open. If not, please <a href="mailto:harshyjethwa2020@gmail.com" style="color: inherit; text-decoration: underline;">click here</a> to send an email.';
-        formStatus.className = 'form-status success';
+    const fieldErrorMap = [
+        { input: nameInput, error: document.getElementById('nameError') },
+        { input: emailInput, error: document.getElementById('emailError') },
+        { input: subjectInput, error: document.getElementById('subjectError') },
+        { input: messageInput, error: document.getElementById('messageError') }
+    ];
 
-        // Reset form
-        contactForm.reset();
+    // Clear individual field error as the visitor edits the field
+    fieldErrorMap.forEach(({ input, error }) => {
+        if (input) {
+            input.addEventListener('input', () => {
+                if (error && error.textContent) {
+                    setFieldError(input, error, '');
+                }
+            });
+        }
+    });
 
-        // Hide success message after 8 seconds
-        setTimeout(() => {
-            formStatus.textContent = '';
-            formStatus.className = 'form-status';
-        }, 8000);
+    contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
 
-    } catch (error) {
-        // If mailto fails, show fallback message
-        const formStatus = document.getElementById('formStatus');
-        formStatus.innerHTML = 'Please <a href="mailto:harshyjethwa2020@gmail.com" style="color: inherit; text-decoration: underline;">click here</a> to send me an email directly.';
-        formStatus.className = 'form-status error';
-        console.error('Email error:', error);
-    } finally {
-        // Reset button
-        submitBtn.innerHTML = originalBtnText;
-        submitBtn.disabled = false;
-    }
-});
+        // Prevent duplicate submissions while a request is already in flight
+        if (isContactSubmitting) return;
+
+        // Clear previous errors and status message
+        fieldErrorMap.forEach(({ input, error }) => setFieldError(input, error, ''));
+        setFormStatus(formStatus, '', '', '');
+
+        // Get trimmed form values
+        const name = nameInput ? nameInput.value.trim() : '';
+        const senderEmail = emailInput ? emailInput.value.trim() : '';
+        const subject = subjectInput ? subjectInput.value.trim() : '';
+        const message = messageInput ? messageInput.value.trim() : '';
+        const honeypotEl = contactForm.querySelector('[name="honeypot"]');
+        const honeypot = honeypotEl ? honeypotEl.value : '';
+
+        // Check honeypot (silent spam protection)
+        if (honeypot !== '') {
+            return;
+        }
+
+        // Validate fields
+        let firstInvalidInput = null;
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (name.length < 2) {
+            setFieldError(nameInput, document.getElementById('nameError'), 'Please enter your name (at least 2 characters).');
+            firstInvalidInput = firstInvalidInput || nameInput;
+        } else if (name.length > 100) {
+            setFieldError(nameInput, document.getElementById('nameError'), 'Name must be 100 characters or fewer.');
+            firstInvalidInput = firstInvalidInput || nameInput;
+        }
+
+        if (!senderEmail) {
+            setFieldError(emailInput, document.getElementById('emailError'), 'Please enter your email address.');
+            firstInvalidInput = firstInvalidInput || emailInput;
+        } else if (!emailRegex.test(senderEmail) || senderEmail.length > 254) {
+            setFieldError(emailInput, document.getElementById('emailError'), 'Please enter a valid email address.');
+            firstInvalidInput = firstInvalidInput || emailInput;
+        }
+
+        if (subject.length < 3) {
+            setFieldError(subjectInput, document.getElementById('subjectError'), 'Please enter a subject (at least 3 characters).');
+            firstInvalidInput = firstInvalidInput || subjectInput;
+        } else if (subject.length > 150) {
+            setFieldError(subjectInput, document.getElementById('subjectError'), 'Subject must be 150 characters or fewer.');
+            firstInvalidInput = firstInvalidInput || subjectInput;
+        }
+
+        if (message.length < 10) {
+            setFieldError(messageInput, document.getElementById('messageError'), 'Please enter a message (at least 10 characters).');
+            firstInvalidInput = firstInvalidInput || messageInput;
+        } else if (message.length > 5000) {
+            setFieldError(messageInput, document.getElementById('messageError'), 'Message must be 5,000 characters or fewer.');
+            firstInvalidInput = firstInvalidInput || messageInput;
+        }
+
+        if (firstInvalidInput) {
+            firstInvalidInput.focus();
+            return;
+        }
+
+        // Validate EmailJS configuration before attempting to send
+        const { serviceId, templateId, publicKey } = getEmailJSConfig();
+        if (!serviceId || !templateId || !publicKey) {
+            setFormStatus(
+                formStatus,
+                'error',
+                'fas fa-exclamation-circle',
+                'The contact form is not configured yet. Please complete the EmailJS setup in emailjs-config.js and try again.'
+            );
+            return;
+        }
+
+        // Ensure EmailJS browser SDK loaded
+        if (typeof window.emailjs === 'undefined' || typeof window.emailjs.send !== 'function') {
+            setFormStatus(
+                formStatus,
+                'error',
+                'fas fa-exclamation-circle',
+                'Unable to reach the email service right now. Please check your connection and try again.'
+            );
+            return;
+        }
+
+        // Enter loading state and lock form controls to prevent double submissions
+        isContactSubmitting = true;
+        const originalBtnHTML = submitBtn ? submitBtn.innerHTML : '';
+        const formControls = [nameInput, emailInput, subjectInput, messageInput, submitBtn].filter(Boolean);
+
+        formControls.forEach(el => {
+            el.disabled = true;
+        });
+        contactForm.setAttribute('aria-busy', 'true');
+
+        if (submitBtn) {
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Sending...';
+        }
+        setFormStatus(formStatus, 'loading', 'fas fa-spinner fa-spin', 'Sending your message...');
+
+        try {
+            const templateParams = {
+                to_email: CONTACT_RECIPIENT,
+                from_name: name,
+                from_email: senderEmail,
+                reply_to: senderEmail,
+                subject,
+                message
+            };
+
+            await window.emailjs.send(serviceId, templateId, templateParams, { publicKey });
+
+            // Success: show confirmation and clear all fields without redirecting
+            setFormStatus(
+                formStatus,
+                'success',
+                'fas fa-check-circle',
+                "Thank you! Your message has been sent successfully. I'll get back to you soon."
+            );
+
+            contactForm.reset();
+            fieldErrorMap.forEach(({ input, error }) => setFieldError(input, error, ''));
+
+            formStatusTimeoutId = setTimeout(() => {
+                setFormStatus(formStatus, '', '', '');
+            }, 8000);
+        } catch (error) {
+            // Failure: keep entered form data intact and show clear error feedback
+            console.error('EmailJS submission failed:', error);
+            setFormStatus(
+                formStatus,
+                'error',
+                'fas fa-exclamation-circle',
+                'Sorry, your message could not be sent right now. Your details have been kept—please try again in a moment.'
+            );
+        } finally {
+            isContactSubmitting = false;
+            formControls.forEach(el => {
+                el.disabled = false;
+            });
+            contactForm.removeAttribute('aria-busy');
+            if (submitBtn) {
+                submitBtn.innerHTML = originalBtnHTML;
+            }
+        }
+    });
+}
 
 // ============================================
 // Scroll to Top Button
@@ -880,30 +1026,6 @@ window.addEventListener('resize', debounce(() => {
     // Handle any resize-specific logic here
     console.log('Window resized');
 }, 250));
-
-// ============================================
-// Contact Form Mailto Handler
-// ============================================
-
-const sendEmailBtn = document.getElementById('sendEmailBtn');
-if (sendEmailBtn) {
-    sendEmailBtn.addEventListener('click', () => {
-        const name = document.getElementById('contact-name').value.trim();
-        const email = document.getElementById('contact-email').value.trim();
-        const subject = document.getElementById('contact-subject').value.trim();
-        const message = document.getElementById('contact-message').value.trim();
-
-        if (!name || !email || !subject || !message) {
-            alert('Please fill in all fields: Name, Email, Subject, and Message.');
-            return;
-        }
-
-        const body = `Hello Harsh,%0A%0AName: ${name}%0AEmail: ${email}%0A%0AMessage:%0A${message}`;
-        const mailtoLink = `mailto:harshyjethwa2020@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-        window.location.href = mailtoLink;
-    });
-}
 
 // ============================================
 // Console Message

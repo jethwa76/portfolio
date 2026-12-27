@@ -1,0 +1,12 @@
+# Environment variables (keep local secrets out of git)
+.env
+.env.local
+.env.*.local
+
+# Dependencies / build outputs
+node_modules/
+dist/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db

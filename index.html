@@ -994,85 +994,137 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="contact section">
+    <section id="contact" class="contact section" aria-labelledby="contactHeading">
         <div class="container">
 
             <div class="section-header">
-                <h2 class="section-title">Get In Touch</h2>
+                <h2 class="section-title" id="contactHeading">Let's Work Together</h2>
                 <div class="section-underline"></div>
 
                 <p class="section-subtitle">
-                    Feel free to reach out for collaborations, internships, or professional opportunities.
+                    Have an internship opportunity, project idea, or collaboration in mind?
+                    Send a message and I'll get back to you promptly.
                 </p>
             </div>
 
             <div class="contact-content">
 
+                <!-- Left Column: Availability, Contact Info & Social Links -->
                 <div class="contact-info">
 
-                    <div class="contact-card">
-                        <i class="fas fa-envelope"></i>
-                        <h3>Email</h3>
-                        <a href="mailto:harshyjethwa2020@gmail.com">
-                            harshyjethwa2020@gmail.com
-                        </a>
+                    <div class="availability-card">
+                        <div class="availability-badge">
+                            <span class="availability-dot" aria-hidden="true"></span>
+                            <span>Open to Opportunities</span>
+                        </div>
+                        <h3 class="availability-title">Available for Internships &amp; Collaborations</h3>
+                        <p class="availability-text">
+                            Seeking Software Engineering and Full-Stack Developer internships,
+                            meaningful projects, and open-source collaborations.
+                        </p>
                     </div>
 
-                    <div class="contact-card">
-                        <i class="fab fa-github"></i>
-                        <h3>GitHub</h3>
-                        <a href="https://github.com/jethwa76" target="_blank" rel="noopener noreferrer">
-                            github.com/jethwa76
+                    <div class="contact-cards" aria-label="Contact details">
+
+                        <a href="mailto:harshyjethwa2020@gmail.com" class="contact-card contact-card-link"
+                            aria-label="Send an email to harshyjethwa2020@gmail.com">
+                            <span class="contact-card-icon" aria-hidden="true">
+                                <i class="fas fa-envelope"></i>
+                            </span>
+                            <span class="contact-card-body">
+                                <span class="contact-card-label">Email</span>
+                                <span class="contact-card-value">harshyjethwa2020@gmail.com</span>
+                            </span>
+                            <i class="fas fa-arrow-up-right-from-square contact-card-arrow" aria-hidden="true"></i>
                         </a>
+
+                        <div class="contact-card">
+                            <span class="contact-card-icon" aria-hidden="true">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </span>
+                            <span class="contact-card-body">
+                                <span class="contact-card-label">Location</span>
+                                <span class="contact-card-value">Vadodara, Gujarat, India</span>
+                            </span>
+                        </div>
+
                     </div>
 
-                    <div class="contact-card">
-                        <i class="fab fa-linkedin"></i>
-                        <h3>LinkedIn</h3>
-                        <a href="https://www.linkedin.com/in/harsh-jethwa-a2020531b/" target="_blank"
-                            rel="noopener noreferrer">
-                            linkedin.com/in/harsh-jethwa
-                        </a>
-                    </div>
+                    <div class="contact-socials-group">
+                        <p class="contact-group-label">Connect Online</p>
+                        <div class="contact-social-cards" aria-label="Social profiles">
 
-                    <div class="contact-card">
-                        <i class="fas fa-phone"></i>
-                        <h3>Phone</h3>
-                        <a href="tel:+917990603019">
-                            +91-7990603019
-                        </a>
+                            <a href="https://www.linkedin.com/in/harsh-jethwa-a2020531b/" target="_blank"
+                                rel="noopener noreferrer" class="contact-card contact-card-link contact-social-card"
+                                aria-label="Visit Harsh Jethwa on LinkedIn">
+                                <span class="contact-card-icon" aria-hidden="true">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </span>
+                                <span class="contact-card-body">
+                                    <span class="contact-card-label">LinkedIn</span>
+                                    <span class="contact-card-value">harsh-jethwa</span>
+                                </span>
+                                <i class="fas fa-arrow-up-right-from-square contact-card-arrow" aria-hidden="true"></i>
+                            </a>
+
+                            <a href="https://github.com/jethwa76" target="_blank" rel="noopener noreferrer"
+                                class="contact-card contact-card-link contact-social-card"
+                                aria-label="Visit Harsh Jethwa on GitHub">
+                                <span class="contact-card-icon" aria-hidden="true">
+                                    <i class="fab fa-github"></i>
+                                </span>
+                                <span class="contact-card-body">
+                                    <span class="contact-card-label">GitHub</span>
+                                    <span class="contact-card-value">@jethwa76</span>
+                                </span>
+                                <i class="fas fa-arrow-up-right-from-square contact-card-arrow" aria-hidden="true"></i>
+                            </a>
+
+                        </div>
                     </div>
 
                 </div>
 
+                <!-- Right Column: Contact Form -->
                 <div class="contact-form">
+
+                    <div class="contact-form-header">
+                        <h3 class="contact-form-title">Send a Message</h3>
+                        <p class="contact-form-subtitle">
+                            Messages go straight to my inbox — no external email app required.
+                        </p>
+                    </div>
 
                     <form id="contactForm" novalidate>
 
-                        <div class="form-group">
-                            <label for="name">Name</label>
-                            <input type="text" id="name" name="name" placeholder="Your Name" autocomplete="name"
-                                maxlength="100" aria-describedby="nameError" required>
-                            <span class="error-message" id="nameError" role="alert"></span>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Name <span class="required" aria-hidden="true">*</span></label>
+                                <input type="text" id="name" name="name" placeholder="Your full name"
+                                    autocomplete="name" maxlength="100" aria-describedby="nameError" required>
+                                <span class="error-message" id="nameError" role="alert"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email <span class="required" aria-hidden="true">*</span></label>
+                                <input type="email" id="email" name="email" placeholder="you@example.com"
+                                    autocomplete="email" maxlength="254" aria-describedby="emailError" required>
+                                <span class="error-message" id="emailError" role="alert"></span>
+                            </div>
                         </div>
 
                         <div class="form-group">
-                            <label for="email">Your Email</label>
-                            <input type="email" id="email" name="email" placeholder="your.email@example.com"
-                                autocomplete="email" maxlength="254" aria-describedby="emailError" required>
-                            <span class="error-message" id="emailError" role="alert"></span>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="subject">Subject</label>
-                            <input type="text" id="subject" name="subject" placeholder="Subject of your message"
-                                maxlength="150" aria-describedby="subjectError" required>
+                            <label for="subject">Subject <span class="required" aria-hidden="true">*</span></label>
+                            <input type="text" id="subject" name="subject"
+                                placeholder="e.g., Full-Stack Internship Opportunity" maxlength="150"
+                                aria-describedby="subjectError" required>
                             <span class="error-message" id="subjectError" role="alert"></span>
                         </div>
 
                         <div class="form-group">
-                            <label for="message">Message</label>
-                            <textarea id="message" name="message" placeholder="Your message here..." rows="5"
+                            <label for="message">Message <span class="required" aria-hidden="true">*</span></label>
+                            <textarea id="message" name="message"
+                                placeholder="Tell me about the role, project, or how we can work together..." rows="5"
                                 maxlength="5000" aria-describedby="messageError" required></textarea>
                             <span class="error-message" id="messageError" role="alert"></span>
                         </div>
@@ -1081,9 +1133,12 @@
                         <input type="text" name="honeypot" style="display: none;" tabindex="-1" autocomplete="off"
                             aria-hidden="true">
 
-                        <button type="submit" id="contactSubmitBtn" class="btn btn-primary">
-                            <i class="fas fa-paper-plane" aria-hidden="true"></i> Send Message
-                        </button>
+                        <div class="form-actions">
+                            <button type="submit" id="contactSubmitBtn" class="btn btn-primary contact-submit-btn">
+                                <i class="fas fa-paper-plane" aria-hidden="true"></i> Send Message
+                            </button>
+                            <span class="form-hint">Typically replies within 24 hours.</span>
+                        </div>
 
                         <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
 

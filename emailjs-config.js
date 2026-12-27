@@ -1,9 +1,6 @@
 /**
  * EmailJS client-side configuration.
  *
- * Replace the empty strings below with your EmailJS identifiers from:
- * https://dashboard.emailjs.com/
- *
  * SECURITY NOTE:
  * - Service ID, Template ID, and Public Key are client-side identifiers meant for browser use.
  * - NEVER put your EmailJS Private Key / Access Token in this file or any frontend code.
@@ -14,7 +11,7 @@
  * `.env.example` for reference if you later add a Vite build or CI injection step.
  */
 window.EMAILJS_CONFIG = window.EMAILJS_CONFIG || {
-    VITE_EMAILJS_SERVICE_ID: '',
-    VITE_EMAILJS_TEMPLATE_ID: '',
-    VITE_EMAILJS_PUBLIC_KEY: ''
+    VITE_EMAILJS_SERVICE_ID: 'service_j4wmh5k',
+    VITE_EMAILJS_TEMPLATE_ID: 'template_3i62dlm',
+    VITE_EMAILJS_PUBLIC_KEY: 'ZiQGWQmMzQpRwIQp4'
 };

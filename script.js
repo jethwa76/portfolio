@@ -657,6 +657,34 @@ if (contactForm) {
     const messageInput = document.getElementById('message');
     const formStatus = document.getElementById('formStatus');
     const submitBtn = contactForm.querySelector('button[type="submit"]');
+    const messageCounter = document.getElementById('messageCounter');
+    const MAX_MESSAGE_LENGTH = 5000;
+
+    // Initialize EmailJS SDK once if loaded and configured
+    const initialEmailJSConfig = getEmailJSConfig();
+    if (
+        initialEmailJSConfig.publicKey &&
+        typeof window.emailjs !== 'undefined' &&
+        typeof window.emailjs.init === 'function'
+    ) {
+        window.emailjs.init({ publicKey: initialEmailJSConfig.publicKey });
+    }
+
+    function updateMessageCounter() {
+        if (!messageCounter || !messageInput) return;
+        const length = messageInput.value.length;
+        messageCounter.textContent = `${length} / ${MAX_MESSAGE_LENGTH}`;
+        if (length >= 4500) {
+            messageCounter.classList.add('near-limit');
+        } else {
+            messageCounter.classList.remove('near-limit');
+        }
+    }
+
+    if (messageInput && messageCounter) {
+        messageInput.addEventListener('input', updateMessageCounter);
+        updateMessageCounter();
+    }
 
     const fieldErrorMap = [
         { input: nameInput, error: document.getElementById('nameError') },
@@ -799,6 +827,7 @@ if (contactForm) {
             );
 
             contactForm.reset();
+            updateMessageCounter();
             fieldErrorMap.forEach(({ input, error }) => setFieldError(input, error, ''));
 
             formStatusTimeoutId = setTimeout(() => {
@@ -823,6 +852,75 @@ if (contactForm) {
                 submitBtn.innerHTML = originalBtnHTML;
             }
         }
+    });
+}
+
+// ============================================
+// Copy Email Micro-Interaction
+// ============================================
+
+const copyEmailBtn = document.getElementById('copyEmailBtn');
+const copyEmailStatus = document.getElementById('copyEmailStatus');
+let copyResetTimeoutId = null;
+
+if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', async () => {
+        const emailToCopy = copyEmailBtn.getAttribute('data-email') || CONTACT_RECIPIENT;
+        let copied = false;
+
+        try {
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                await navigator.clipboard.writeText(emailToCopy);
+                copied = true;
+            }
+        } catch (err) {
+            copied = false;
+        }
+
+        if (!copied) {
+            // Fallback for non-secure contexts
+            const tempInput = document.createElement('textarea');
+            tempInput.value = emailToCopy;
+            tempInput.setAttribute('readonly', '');
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                copied = document.execCommand('copy');
+            } catch (err) {
+                copied = false;
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        if (!copied) {
+            if (copyEmailStatus) {
+                copyEmailStatus.textContent = 'Could not copy email address.';
+            }
+            return;
+        }
+
+        copyEmailBtn.classList.add('copied');
+        copyEmailBtn.setAttribute('aria-label', 'Email address copied');
+        copyEmailBtn.setAttribute('title', 'Copied!');
+        copyEmailBtn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i>';
+        if (copyEmailStatus) {
+            copyEmailStatus.textContent = 'Email address copied to clipboard.';
+        }
+
+        if (copyResetTimeoutId) {
+            clearTimeout(copyResetTimeoutId);
+        }
+        copyResetTimeoutId = setTimeout(() => {
+            copyEmailBtn.classList.remove('copied');
+            copyEmailBtn.setAttribute('aria-label', 'Copy email address');
+            copyEmailBtn.setAttribute('title', 'Copy email address');
+            copyEmailBtn.innerHTML = '<i class="far fa-copy" aria-hidden="true"></i>';
+            if (copyEmailStatus) {
+                copyEmailStatus.textContent = '';
+            }
+        }, 2000);
     });
 }
 

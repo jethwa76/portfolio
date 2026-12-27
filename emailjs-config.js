@@ -10,7 +10,7 @@
  * step to inject `.env` files automatically. The matching variable names are documented in
  * `.env.example` for reference if you later add a Vite build or CI injection step.
  */
-window.EMAILJS_CONFIG = window.EMAILJS_CONFIG || {
+window.EMAILJS_CONFIG = {
     VITE_EMAILJS_SERVICE_ID: 'service_j4wmh5k',
     VITE_EMAILJS_TEMPLATE_ID: 'template_3i62dlm',
     VITE_EMAILJS_PUBLIC_KEY: 'ZiQGWQmMzQpRwIQp4'

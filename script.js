@@ -6,16 +6,10 @@ const navbar = document.getElementById('navbar');
 const mobileToggle = document.getElementById('mobileToggle');
 const navLinks = document.getElementById('navLinks');
 const themeToggle = document.getElementById('themeToggle');
-const scrollTopBtn = document.getElementById('scrollTop');
+const scrollTop = document.getElementById('scrollTop');
 const contactForm = document.getElementById('contactForm');
 const typingText = document.getElementById('typingText');
 const particlesCanvas = document.getElementById('particlesCanvas');
-const projectModal = document.getElementById('projectModal');
-const modalBody = document.getElementById('modalBody');
-const modalCloseBtn = document.getElementById('modalCloseBtn');
-
-const prefersReducedMotion =
-    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ============================================
 // Theme Management
@@ -67,6 +61,7 @@ if (themeToggle) {
     themeToggle.addEventListener('click', () => {
         const currentTheme = document.documentElement.getAttribute('data-theme');
         const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
         applyTheme(newTheme);
         saveTheme(newTheme);
     });
@@ -79,302 +74,341 @@ initTheme();
 // Mobile Navigation
 // ============================================
 
-function setMobileMenuOpen(isOpen) {
-    if (!navLinks || !mobileToggle) return;
-    navLinks.classList.toggle('active', isOpen);
-    mobileToggle.classList.toggle('active', isOpen);
-    mobileToggle.setAttribute('aria-expanded', String(isOpen));
-    document.body.style.overflow = isOpen ? 'hidden' : '';
-}
+mobileToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    mobileToggle.classList.toggle('active');
+    mobileToggle.setAttribute(
+        'aria-expanded',
+        navLinks.classList.contains('active')
+    );
+});
 
-if (mobileToggle && navLinks) {
-    mobileToggle.addEventListener('click', () => {
-        setMobileMenuOpen(!navLinks.classList.contains('active'));
+// Close mobile menu when clicking on a link
+document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        mobileToggle.classList.remove('active');
+        mobileToggle.setAttribute('aria-expanded', 'false');
     });
-
-    navLinks.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => setMobileMenuOpen(false));
-    });
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && navLinks.classList.contains('active')) {
-            setMobileMenuOpen(false);
-            mobileToggle.focus();
-        }
-    });
-
-    window.addEventListener('resize', () => {
-        if (window.innerWidth > 1024 && navLinks.classList.contains('active')) {
-            setMobileMenuOpen(false);
-        }
-    });
-}
+});
 
 // ============================================
-// Navbar Scroll State & Scroll-to-Top
+// Navbar Scroll Effect
 // ============================================
 
-function updateScrollUI() {
-    const y = window.scrollY || window.pageYOffset;
+let lastScroll = 0;
 
-    if (navbar) {
-        navbar.classList.toggle('scrolled', y > 24);
+window.addEventListener('scroll', () => {
+    const currentScroll = window.pageYOffset;
+    
+    if (currentScroll > 100) {
+        navbar.classList.add('scrolled');
+    } else {
+        navbar.classList.remove('scrolled');
     }
+    
+    lastScroll = currentScroll;
+});
 
-    if (scrollTopBtn) {
-        scrollTopBtn.classList.toggle('visible', y > 360);
+// ============================================
+// Smooth Scroll
+// ============================================
+
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href !== '#' && href !== '') {
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) {
+                const offsetTop = target.offsetTop - 80;
+                window.scrollTo({
+                    top: offsetTop,
+                    behavior: 'smooth'
+                });
+            }
+        }
+    });
+});
+
+// ============================================
+// Typing Animation
+// ============================================
+
+const roles = [
+    'Computer Engineering Student',
+    'Web Developer',
+    'UI/UX Enthusiast',
+    'JAVA Developer',
+    'PYTHON Developer'
+];
+
+let roleIndex = 0;
+let charIndex = 0;
+let isDeleting = false;
+let typingSpeed = 100;
+
+function typeRole() {
+    const currentRole = roles[roleIndex];
+    
+    if (isDeleting) {
+        typingText.textContent = currentRole.substring(0, charIndex - 1);
+        charIndex--;
+        typingSpeed = 50;
+    } else {
+        typingText.textContent = currentRole.substring(0, charIndex + 1);
+        charIndex++;
+        typingSpeed = 100;
     }
-}
-
-window.addEventListener('scroll', updateScrollUI, { passive: true });
-updateScrollUI();
-
-if (scrollTopBtn) {
-    scrollTopBtn.addEventListener('click', () => {
-        window.scrollTo({
-            top: 0,
-            behavior: prefersReducedMotion ? 'auto' : 'smooth'
-        });
-    });
-}
-
-// ============================================
-// Active Navigation Link (Scroll Spy)
-// ============================================
-
-const trackedSections = document.querySelectorAll('section[id]');
-const navLinkItems = document.querySelectorAll('.nav-link');
-
-function updateActiveNavLink() {
-    const scrollPos = (window.scrollY || window.pageYOffset) + 120;
-    let currentId = 'home';
-
-    trackedSections.forEach(section => {
-        if (scrollPos >= section.offsetTop) {
-            currentId = section.getAttribute('id');
-        }
-    });
-
-    navLinkItems.forEach(link => {
-        const isActive = link.getAttribute('href') === `#${currentId}`;
-        link.classList.toggle('active', isActive);
-        if (isActive) {
-            link.setAttribute('aria-current', 'page');
-        } else {
-            link.removeAttribute('aria-current');
-        }
-    });
-}
-
-window.addEventListener('scroll', updateActiveNavLink, { passive: true });
-updateActiveNavLink();
-
-// ============================================
-// Typing Animation (Hero Roles)
-// ============================================
-
-if (typingText && !prefersReducedMotion) {
-    const roles = [
-        'Computer Engineering Student',
-        'Full-Stack Web Developer',
-        'Java & DSA Enthusiast',
-        'Python Developer',
-        'UI/UX Explorer'
-    ];
-
-    let roleIndex = 0;
-    let charIndex = roles[0].length;
-    let isDeleting = true;
-
-    function typeRole() {
-        const currentRole = roles[roleIndex];
-        let delay = 90;
-
-        if (isDeleting) {
-            charIndex--;
-            typingText.textContent = currentRole.substring(0, charIndex);
-            delay = 42;
-        } else {
-            charIndex++;
-            typingText.textContent = currentRole.substring(0, charIndex);
-            delay = 82;
-        }
-
-        if (!isDeleting && charIndex === currentRole.length) {
-            isDeleting = true;
-            delay = 2200;
-        } else if (isDeleting && charIndex === 0) {
-            isDeleting = false;
-            roleIndex = (roleIndex + 1) % roles.length;
-            delay = 420;
-        }
-
-        setTimeout(typeRole, delay);
+    
+    if (!isDeleting && charIndex === currentRole.length) {
+        isDeleting = true;
+        typingSpeed = 2000; // Pause at end
+    } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+        typingSpeed = 500; // Pause before typing next
     }
-
-    setTimeout(typeRole, 1800);
+    
+    setTimeout(typeRole, typingSpeed);
 }
 
+// Start typing animation
+typeRole();
+
 // ============================================
-// Subtle Hero Particles Canvas
+// Particles Animation
 // ============================================
 
 function initParticles() {
-    if (!particlesCanvas || prefersReducedMotion) return;
-    const ctx = particlesCanvas.getContext('2d');
-    if (!ctx) return;
-
-    let width = 0;
-    let height = 0;
-
+    const canvas = particlesCanvas;
+    const ctx = canvas.getContext('2d');
+    
+    // Set canvas size
     function resizeCanvas() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = particlesCanvas.offsetWidth;
-        height = particlesCanvas.offsetHeight;
-        particlesCanvas.width = Math.floor(width * dpr);
-        particlesCanvas.height = Math.floor(height * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
     }
-
     resizeCanvas();
-    window.addEventListener('resize', resizeCanvas, { passive: true });
-
-    const particleCount = width < 768 ? 24 : 42;
-    const particles = Array.from({ length: particleCount }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        size: Math.random() * 1.8 + 1,
-        speedX: (Math.random() - 0.5) * 0.35,
-        speedY: (Math.random() - 0.5) * 0.35,
-        opacity: Math.random() * 0.32 + 0.14
-    }));
-
-    function animate() {
-        ctx.clearRect(0, 0, width, height);
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        const rgb = isDark ? '148, 163, 184' : '15, 98, 254';
-
-        for (let i = 0; i < particles.length; i++) {
-            const p = particles[i];
-            p.x += p.speedX;
-            p.y += p.speedY;
-
-            if (p.x > width || p.x < 0) p.speedX = -p.speedX;
-            if (p.y > height || p.y < 0) p.speedY = -p.speedY;
-
-            ctx.fillStyle = `rgba(${rgb}, ${p.opacity})`;
+    window.addEventListener('resize', resizeCanvas);
+    
+    // Particle class
+    class Particle {
+        constructor() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.size = Math.random() * 3 + 1;
+            this.speedX = Math.random() * 1 - 0.5;
+            this.speedY = Math.random() * 1 - 0.5;
+            this.opacity = Math.random() * 0.5 + 0.2;
+        }
+        
+        update() {
+            this.x += this.speedX;
+            this.y += this.speedY;
+            
+            if (this.x > canvas.width || this.x < 0) {
+                this.speedX = -this.speedX;
+            }
+            if (this.y > canvas.height || this.y < 0) {
+                this.speedY = -this.speedY;
+            }
+        }
+        
+        draw() {
+            const theme = document.documentElement.getAttribute('data-theme');
+            const color = theme === 'dark' ? '230, 238, 243' : '10, 10, 10';
+            
+            ctx.fillStyle = `rgba(${color}, ${this.opacity})`;
             ctx.beginPath();
-            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
             ctx.fill();
-
+        }
+    }
+    
+    // Create particles
+    const particles = [];
+    const particleCount = 80;
+    
+    for (let i = 0; i < particleCount; i++) {
+        particles.push(new Particle());
+    }
+    
+    // Animation loop
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        particles.forEach(particle => {
+            particle.update();
+            particle.draw();
+        });
+        
+        // Connect particles
+        connectParticles();
+        
+        requestAnimationFrame(animate);
+    }
+    
+    function connectParticles() {
+        const theme = document.documentElement.getAttribute('data-theme');
+        const color = theme === 'dark' ? '230, 238, 243' : '10, 10, 10';
+        
+        for (let i = 0; i < particles.length; i++) {
             for (let j = i + 1; j < particles.length; j++) {
-                const q = particles[j];
-                const dx = p.x - q.x;
-                const dy = p.y - q.y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist < 115) {
-                    const alpha = (1 - dist / 115) * (isDark ? 0.12 : 0.09);
-                    ctx.strokeStyle = `rgba(${rgb}, ${alpha})`;
+                const dx = particles[i].x - particles[j].x;
+                const dy = particles[i].y - particles[j].y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                
+                if (distance < 120) {
+                    const opacity = (1 - distance / 120) * 0.2;
+                    ctx.strokeStyle = `rgba(${color}, ${opacity})`;
                     ctx.lineWidth = 1;
                     ctx.beginPath();
-                    ctx.moveTo(p.x, p.y);
-                    ctx.lineTo(q.x, q.y);
+                    ctx.moveTo(particles[i].x, particles[i].y);
+                    ctx.lineTo(particles[j].x, particles[j].y);
                     ctx.stroke();
                 }
             }
         }
-
-        requestAnimationFrame(animate);
     }
-
+    
     animate();
 }
 
+// Initialize particles
 initParticles();
 
 // ============================================
-// Project Filtering & Empty State
+// Skills Progress Animation
+// ============================================
+
+function animateSkills() {
+    const skillItems = document.querySelectorAll('.skill-item');
+    if (!skillItems.length) return;
+
+    const prefersReducedMotion =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function fillSkillBar(item, immediate = false) {
+        if (item.dataset.animated === 'true') return;
+
+        const progressBar = item.querySelector('.skill-progress');
+        if (!progressBar) return;
+
+        const rawValue =
+            progressBar.getAttribute('data-progress') ||
+            item.getAttribute('data-level') ||
+            '0';
+        const progress = Math.max(0, Math.min(100, Number(rawValue) || 0));
+        const skillName = item.getAttribute('data-skill') || 'Skill';
+        const barContainer = item.querySelector('.skill-bar');
+
+        if (barContainer) {
+            barContainer.setAttribute('role', 'progressbar');
+            barContainer.setAttribute('aria-label', `${skillName} proficiency`);
+            barContainer.setAttribute('aria-valuemin', '0');
+            barContainer.setAttribute('aria-valuemax', '100');
+            barContainer.setAttribute('aria-valuenow', String(progress));
+        }
+
+        item.dataset.animated = 'true';
+
+        if (immediate || prefersReducedMotion) {
+            progressBar.style.transition = 'none';
+            progressBar.style.width = `${progress}%`;
+            // Restore transition on the next frame for any later updates
+            requestAnimationFrame(() => {
+                progressBar.style.transition = '';
+            });
+            return;
+        }
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                progressBar.style.width = `${progress}%`;
+            });
+        });
+    }
+
+    function fillVisibleOrPassedSkills() {
+        const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+        skillItems.forEach(item => {
+            if (item.dataset.animated === 'true') return;
+            const rect = item.getBoundingClientRect();
+            if (rect.top <= viewportHeight) {
+                fillSkillBar(item);
+            }
+        });
+    }
+
+    if (!('IntersectionObserver' in window) || prefersReducedMotion) {
+        skillItems.forEach(item => fillSkillBar(item, true));
+        return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                fillSkillBar(entry.target);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    skillItems.forEach(item => observer.observe(item));
+
+    // Also fill any skill bars already in view or scrolled past (e.g., hash jumps or fast scrolls)
+    fillVisibleOrPassedSkills();
+    window.addEventListener('scroll', fillVisibleOrPassedSkills, { passive: true });
+    window.addEventListener('hashchange', () => setTimeout(fillVisibleOrPassedSkills, 300));
+    window.addEventListener('load', fillVisibleOrPassedSkills);
+}
+
+animateSkills();
+
+// ============================================
+// Project Filtering
 // ============================================
 
 const filterBtns = document.querySelectorAll('.filter-btn');
 const projectCards = document.querySelectorAll('.project-card');
-const projectsEmptyState = document.getElementById('projectsEmptyState');
-const resetProjectFilter = document.getElementById('resetProjectFilter');
-
-function applyProjectFilter(filter) {
-    let visibleCount = 0;
-    const normalizedFilter = filter.toLowerCase();
-
-    filterBtns.forEach(btn => {
-        const isActive = (btn.getAttribute('data-filter') || '').toLowerCase() === normalizedFilter;
-        btn.classList.toggle('active', isActive);
-        btn.setAttribute('aria-pressed', String(isActive));
-    });
-
-    projectCards.forEach(card => {
-        const categories = (card.getAttribute('data-category') || '').toLowerCase().split(/\s+/);
-        const matches = normalizedFilter === 'all' || categories.includes(normalizedFilter);
-        card.classList.toggle('hidden', !matches);
-        if (matches) visibleCount++;
-    });
-
-    if (projectsEmptyState) {
-        projectsEmptyState.hidden = visibleCount > 0;
-    }
-}
 
 filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-        applyProjectFilter(btn.getAttribute('data-filter') || 'all');
+        // Remove active class from all buttons
+        filterBtns.forEach(b => b.classList.remove('active'));
+        // Add active class to clicked button
+        btn.classList.add('active');
+        
+        const filter = btn.getAttribute('data-filter');
+        
+        // Filter projects
+        projectCards.forEach(card => {
+            const categories = card.getAttribute('data-category').toLowerCase().split(' ');
+            const filterMatch = filter === 'all' || categories.includes(filter.toLowerCase());
+
+            if (filterMatch) {
+                card.classList.remove('hidden');
+                card.style.display = 'block';
+            } else {
+                card.classList.add('hidden');
+                card.style.display = 'none';
+            }
+        });
     });
 });
 
-if (resetProjectFilter) {
-    resetProjectFilter.addEventListener('click', () => applyProjectFilter('all'));
-}
+// ============================================
+// Project Modal
+// ============================================
 
-// ============================================
-// Project Modal (Accessible, Focus-Managed)
-// ============================================
+const projectModal = document.getElementById('projectModal');
+const modalBody = document.getElementById('modalBody');
 
 const projectDetails = {
-    'travelloop': {
-        title: 'TravelLoop Web App',
-        description: 'TravelLoop is a full-stack travel management web application designed to help users explore destinations, plan trips, manage bookings, and create personalized travel experiences with secure authentication.',
-        image: 'travelloop.png',
-        features: [
-            'User registration and secure JWT authentication',
-            'Destination search and exploration',
-            'Personalized trip planning',
-            'Travel package and booking management',
-            'Hotel and transportation modules',
-            'Favorite destinations and trip history',
-            'Reviews and rating system',
-            'Responsive modern UI/UX design'
-        ],
-        techStack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'Google Maps API', 'Cloudinary'],
-        github: 'https://github.com/jethwa76/travelloop',
-        demo: 'https://traveloop-one.vercel.app/'
-    },
-    'taskflow': {
-        title: 'Taskflow',
-        description: 'Taskflow is a modern, responsive productivity web application designed to help students and professionals organize, track, and manage daily tasks efficiently with priority levels and a focused workflow.',
-        image: 'taskflow.png',
-        features: [
-            'Add, edit, and delete tasks seamlessly',
-            'Priority levels for better task management',
-            'Real-time task status updates',
-            'Search and filter functionality',
-            'LocalStorage data persistence',
-            'Responsive modern UI/UX design'
-        ],
-        techStack: ['HTML5', 'CSS3', 'JavaScript', 'Flask'],
-        github: 'https://github.com/jethwa76/Taskflow',
-        demo: 'https://taskflow-2-jikw.onrender.com'
-    },
     'qr-project': {
         title: 'QR Code Scanner & Generator',
-        description: 'A Java-based application that allows users to scan existing QR codes and generate custom ones, featuring a clean graphical interface built with Java Swing and the ZXing library.',
+        description: 'A comprehensive Java-based application that allows users to scan existing QR codes and generate new ones. The application features a modern GUI built with Java Swing and uses the ZXing library for QR code processing.',
         image: 'scanify.png',
         features: [
             'Scan QR codes from images or camera',
@@ -388,189 +422,168 @@ const projectDetails = {
         github: 'https://github.com/jethwa76/Scanify',
         demo: 'https://jethwa76.github.io/Scanify/'
     },
-    'calcxpert': {
-        title: 'CalcXpert',
-        description: 'A responsive calculator web application designed for fast, accurate mathematical calculations with real-time evaluation, keyboard support, and error handling.',
-        image: 'calcxpert.png',
-        features: [
-            'Basic arithmetic operations seamlessly',
-            'Real-time calculation updates',
-            'Keyboard input support',
-            'Clear and delete functionality',
-            'Error handling for invalid expressions',
-            'Responsive modern UI/UX design'
-        ],
-        techStack: ['HTML5', 'CSS3', 'JavaScript'],
-        github: 'https://github.com/jethwa76/CalcXpert',
-        demo: 'https://jethwa76.github.io/CalcXpert/'
-    },
     'snake game': {
-        title: 'Snake Game',
-        description: 'An interactive, responsive Snake Game where players control the snake to collect food, grow in length, and chase high scores while avoiding collisions.',
-        image: 'snake game.png',
-        features: [
-            'Smooth and responsive snake movement',
-            'Dynamic food generation system',
-            'Real-time score tracking',
-            'Game over and restart functionality',
-            'Keyboard controls for intuitive gameplay',
-            'Clean user-friendly game interface'
-        ],
-        techStack: ['HTML5', 'CSS3', 'JavaScript'],
-        github: 'https://github.com/jethwa76/Snake-game',
-        demo: 'https://jethwa76.github.io/Snake-game/'
-    }
+    title: 'Snake Game',
+    description: 'An interactive and visually engaging Snake Game built to provide an enjoyable and responsive gaming experience. Players control the snake to collect food, grow in length, and achieve the highest possible score while avoiding collisions.',
+    image: 'snake game.png',
+    features: [
+        'Smooth and responsive snake movement',
+        'Dynamic food generation system',
+        'Real-time score tracking',
+        'Game over and restart functionality',
+        'Keyboard controls for intuitive gameplay',
+        'Clean and user-friendly game interface'
+    ],
+    techStack: ['HTML', 'CSS', 'JavaScript'],
+    github: 'https://github.com/jethwa76/Snake-game',
+    demo: 'https://jethwa76.github.io/Snake-game/'
+    },
+    'taskflow': {
+    title: 'Taskflow',
+    description: 'Taskflow is a modern and responsive To-Do productivity web application designed to help students and professionals efficiently organize, track, and manage daily tasks. It features smart task management, priority handling, and a clean UI/UX that enhances focus and workflow.',
+    image: 'taskflow.png',
+    features: [
+        'Add, edit, and delete tasks seamlessly',
+        'Priority levels for better task management',
+        'Real-time task status updates',
+        'Search and filter functionality',
+        'LocalStorage data persistence',
+        'Responsive and modern UI/UX design',
+        'Dark mode ready interface',
+        'Smooth micro-interactions and animations'
+    ],
+    techStack: ['HTML', 'CSS', 'JavaScript'],
+    github: 'https://github.com/jethwa76/Taskflow',
+    demo: 'https://taskflow-2-jikw.onrender.com'
+},
+'calcxpert': {
+    title: 'Advanced Calculator',
+    description: 'Advanced Calculator is a modern and responsive web application designed to help students and professionals perform fast and accurate mathematical calculations. It features real-time evaluation and a clean UI/UX that ensures smooth and efficient usage.',
+    image: 'calcxpert.png',
+    features: [
+        'Perform basic arithmetic operations seamlessly',
+        'Real-time calculation updates',
+        'Keyboard input support for faster usage',
+        'Clear and delete functionality',
+        'Error handling for invalid expressions',
+        'Responsive and modern UI/UX design',
+        'Dark mode ready interface',
+        'Smooth button animations and interactions'
+    ],
+    techStack: ['HTML', 'CSS', 'JavaScript'],
+    github: 'https://github.com/jethwa76/CalcXpert',
+    demo: 'https://jethwa76.github.io/CalcXpert/'
+},
+'certificate-showcase': {
+    title: 'Certificate Showcase Website',
+    description: 'Certificate Showcase Website is a modern and responsive portfolio platform designed to display and organize professional certificates and achievements. It provides an elegant interface with interactive certificate cards, category-based filtering, and a premium UI/UX experience.',
+    image: 'certificate-showcase.png',
+    features: [
+        'Display certificates in a modern card-based layout',
+        'Category-based certificate filtering',
+        'Interactive certificate preview system',
+        'Responsive design for desktop, tablet, and mobile',
+        'Premium glassmorphism UI design',
+        'Smooth animations and hover effects',
+        'Organized achievement showcase',
+        'Easy navigation and user-friendly interface'
+    ],
+    techStack: [
+        'HTML5',
+        'CSS3',
+        'JavaScript',
+        'UI/UX',
+        'Responsive Design'
+    ],
+    github: 'YOUR_GITHUB_LINK',
+    demo: 'YOUR_LIVE_DEMO_LINK'
+},
+'travelloop': {
+    title: 'TravelLoop Web App',
+    description: 'TravelLoop is a full-stack travel management web application designed to help users explore destinations, plan trips, manage bookings, and create personalized travel experiences. It provides an interactive interface with modern features for seamless travel planning.',
+    image: 'travelloop.png',
+    features: [
+        'User registration and secure authentication',
+        'Destination search and exploration',
+        'Personalized trip planning',
+        'Travel package and booking management',
+        'Hotel and transportation booking modules',
+        'Favorite destinations and trip history',
+        'Reviews and rating system',
+        'Responsive and modern UI/UX design',
+        'Secure data handling with authentication'
+    ],
+    techStack: [
+        'React.js',
+        'Node.js',
+        'Express.js',
+        'MongoDB',
+        'JWT',
+        'Google Maps API',
+        'Cloudinary'
+    ],
+    github: 'https://github.com/jethwa76/travelloop.git',
+    demo: 'https://traveloop-one.vercel.app/'
+}
 };
 
-let lastModalTrigger = null;
-
 function openProjectModal(projectId) {
-    if (!projectModal || !modalBody) return;
     const project = projectDetails[projectId];
-    if (!project) return;
-
-    lastModalTrigger = document.activeElement;
-
+    
     modalBody.innerHTML = `
-        <img src="${project.image}" alt="${project.title}" class="modal-preview-img">
-        <h2 class="modal-title" id="modalTitle">${project.title}</h2>
-        <p class="modal-description">${project.description}</p>
-
-        <h3 class="modal-section-title">Key Features</h3>
-        <ul class="modal-features">
+        <img src="${project.image}" alt="${project.title}" style="width: 100%; border-radius: 1rem; margin-bottom: 2rem;">
+        <h2 style="font-size: 2rem; margin-bottom: 1rem; color: var(--text-primary);">${project.title}</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.8;">${project.description}</p>
+        
+        <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">Key Features</h3>
+        <ul style="list-style: none; padding: 0; margin-bottom: 2rem;">
             ${project.features.map(feature => `
-                <li>
-                    <i class="fas fa-check-circle" aria-hidden="true"></i>
+                <li style="padding: 0.5rem 0; color: var(--text-secondary); display: flex; align-items: start; gap: 0.75rem;">
+                    <i class="fas fa-check-circle" style="color: var(--accent-color); margin-top: 0.25rem; flex-shrink: 0;"></i>
                     <span>${feature}</span>
                 </li>
             `).join('')}
         </ul>
-
-        <h3 class="modal-section-title">Tech Stack</h3>
-        <div class="modal-tags">
-            ${project.techStack.map(tech => `<span class="tag">${tech}</span>`).join('')}
+        
+        <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">Tech Stack</h3>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem;">
+            ${project.techStack.map(tech => `
+                <span class="tag">${tech}</span>
+            `).join('')}
         </div>
-
-        <div class="modal-actions">
-            <a href="${project.demo}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                <i class="fas fa-external-link-alt" aria-hidden="true"></i>
-                <span>Live Demo</span>
+        
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a href="${project.demo}" class="btn btn-primary">
+                <i class="fas fa-external-link-alt"></i> Live Demo
             </a>
-            <a href="${project.github}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-                <i class="fab fa-github" aria-hidden="true"></i>
-                <span>View Code</span>
+            <a href="${project.github}" class="btn btn-outline">
+                <i class="fab fa-github"></i> View Code
             </a>
         </div>
     `;
-
-    projectModal.hidden = false;
+    
     projectModal.classList.add('active');
     document.body.style.overflow = 'hidden';
-
-    if (modalCloseBtn) {
-        modalCloseBtn.focus();
-    }
 }
 
 function closeProjectModal() {
-    if (!projectModal) return;
     projectModal.classList.remove('active');
-    projectModal.hidden = true;
-    document.body.style.overflow = '';
+    document.body.style.overflow = 'auto';
+}
 
-    if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
-        lastModalTrigger.focus();
-        lastModalTrigger = null;
+// Close modal when clicking outside
+projectModal.addEventListener('click', (e) => {
+    if (e.target === projectModal) {
+        closeProjectModal();
     }
-}
+});
 
-if (projectModal) {
-    projectModal.addEventListener('click', (e) => {
-        if (e.target === projectModal) {
-            closeProjectModal();
-        }
-    });
-
-    projectModal.addEventListener('keydown', (e) => {
-        if (!projectModal.classList.contains('active')) return;
-
-        if (e.key === 'Escape') {
-            closeProjectModal();
-            return;
-        }
-
-        if (e.key === 'Tab') {
-            const focusableElements = projectModal.querySelectorAll(
-                'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-            );
-            if (!focusableElements.length) return;
-            const firstElement = focusableElements[0];
-            const lastElement = focusableElements[focusableElements.length - 1];
-
-            if (e.shiftKey && document.activeElement === firstElement) {
-                lastElement.focus();
-                e.preventDefault();
-            } else if (!e.shiftKey && document.activeElement === lastElement) {
-                firstElement.focus();
-                e.preventDefault();
-            }
-        }
-    });
-}
-
-// ============================================
-// Subtle Section & Timeline Reveals
-// ============================================
-
-const animatedSections = document.querySelectorAll('.section');
-if ('IntersectionObserver' in window && !prefersReducedMotion) {
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-                revealObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.04, rootMargin: '0px 0px -16px 0px' });
-
-    const vh = window.innerHeight || document.documentElement.clientHeight;
-    animatedSections.forEach(section => {
-        const rect = section.getBoundingClientRect();
-        if (rect.top <= vh) {
-            section.style.opacity = '1';
-            section.style.transform = 'translateY(0)';
-        } else {
-            section.style.opacity = '0';
-            section.style.transform = 'translateY(18px)';
-            section.style.transition = 'opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)';
-            revealObserver.observe(section);
-        }
-    });
-}
-
-const progressTimeline = document.querySelector('.progress-timeline');
-if (progressTimeline && 'IntersectionObserver' in window && !prefersReducedMotion) {
-    const timelineObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const progressBar = entry.target.querySelector('.timeline-progress');
-                if (progressBar) {
-                    const targetWidth = progressBar.style.width || '75%';
-                    progressBar.style.width = '0%';
-                    requestAnimationFrame(() => {
-                        requestAnimationFrame(() => {
-                            progressBar.style.width = targetWidth;
-                        });
-                    });
-                }
-                timelineObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.4 });
-
-    timelineObserver.observe(progressTimeline);
-}
+// Close modal with Escape key
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && projectModal.classList.contains('active')) {
+        closeProjectModal();
+    }
+});
 
 // ============================================
 // Contact Form Validation & EmailJS Submission
@@ -648,22 +661,13 @@ if (contactForm) {
     const MAX_MESSAGE_LENGTH = 5000;
 
     // Initialize EmailJS SDK once if loaded and configured
-    let emailjsInitialized = false;
-    function ensureEmailJSInitialized(publicKey) {
-        if (
-            !emailjsInitialized &&
-            publicKey &&
-            typeof window.emailjs !== 'undefined' &&
-            typeof window.emailjs.init === 'function'
-        ) {
-            window.emailjs.init({ publicKey });
-            emailjsInitialized = true;
-        }
-    }
-
     const initialEmailJSConfig = getEmailJSConfig();
-    if (initialEmailJSConfig.publicKey) {
-        ensureEmailJSInitialized(initialEmailJSConfig.publicKey);
+    if (
+        initialEmailJSConfig.publicKey &&
+        typeof window.emailjs !== 'undefined' &&
+        typeof window.emailjs.init === 'function'
+    ) {
+        window.emailjs.init({ publicKey: initialEmailJSConfig.publicKey });
     }
 
     function updateMessageCounter() {
@@ -754,7 +758,7 @@ if (contactForm) {
         if (message.length < 10) {
             setFieldError(messageInput, document.getElementById('messageError'), 'Please enter a message (at least 10 characters).');
             firstInvalidInput = firstInvalidInput || messageInput;
-        } else if (message.length > MAX_MESSAGE_LENGTH) {
+        } else if (message.length > 5000) {
             setFieldError(messageInput, document.getElementById('messageError'), 'Message must be 5,000 characters or fewer.');
             firstInvalidInput = firstInvalidInput || messageInput;
         }
@@ -767,11 +771,6 @@ if (contactForm) {
         // Validate EmailJS configuration before attempting to send
         const { serviceId, templateId, publicKey } = getEmailJSConfig();
         if (!serviceId || !templateId || !publicKey) {
-            const missingKeys = [];
-            if (!serviceId) missingKeys.push('VITE_EMAILJS_SERVICE_ID');
-            if (!templateId) missingKeys.push('VITE_EMAILJS_TEMPLATE_ID');
-            if (!publicKey) missingKeys.push('VITE_EMAILJS_PUBLIC_KEY');
-            console.error('EmailJS configuration missing:', missingKeys.join(', '), '| Loaded config:', window.EMAILJS_CONFIG);
             setFormStatus(
                 formStatus,
                 'error',
@@ -783,7 +782,6 @@ if (contactForm) {
 
         // Ensure EmailJS browser SDK loaded
         if (typeof window.emailjs === 'undefined' || typeof window.emailjs.send !== 'function') {
-            console.error('EmailJS browser SDK did not load (window.emailjs is unavailable).');
             setFormStatus(
                 formStatus,
                 'error',
@@ -792,8 +790,6 @@ if (contactForm) {
             );
             return;
         }
-
-        ensureEmailJSInitialized(publicKey);
 
         // Enter loading state and lock form controls to prevent double submissions
         isContactSubmitting = true;
@@ -882,6 +878,7 @@ if (copyEmailBtn) {
         }
 
         if (!copied) {
+            // Fallback for non-secure contexts
             const tempInput = document.createElement('textarea');
             tempInput.value = emailToCopy;
             tempInput.setAttribute('readonly', '');
@@ -928,9 +925,210 @@ if (copyEmailBtn) {
 }
 
 // ============================================
-// Scroll to Top Button (marker kept for tests)
+// Scroll to Top Button
 // ============================================
 
-// Console Greeting
-console.log('%cHarsh Jethwa — Portfolio', 'font-size: 16px; font-weight: bold; color: #0F62FE;');
-console.log('%chttps://github.com/jethwa76', 'font-size: 12px; color: #64748B;');
+window.addEventListener('scroll', () => {
+    if (window.pageYOffset > 300) {
+        scrollTop.classList.add('visible');
+    } else {
+        scrollTop.classList.remove('visible');
+    }
+});
+
+scrollTop.addEventListener('click', () => {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+});
+
+// ============================================
+// Intersection Observer for Animations
+// ============================================
+
+const sections = document.querySelectorAll('.section');
+const prefersReducedMotion =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function revealSection(section) {
+    section.style.opacity = '1';
+    section.style.transform = 'translateY(0)';
+}
+
+if (!('IntersectionObserver' in window) || prefersReducedMotion) {
+    sections.forEach(revealSection);
+} else {
+    const observerOptions = {
+        threshold: 0.05,
+        rootMargin: '0px 0px -20px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                revealSection(entry.target);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    function revealVisibleOrPassedSections() {
+        const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+        sections.forEach(section => {
+            const rect = section.getBoundingClientRect();
+            if (rect.top <= viewportHeight) {
+                revealSection(section);
+                observer.unobserve(section);
+            }
+        });
+    }
+
+    // Observe all sections for fade-in animation
+    sections.forEach(section => {
+        section.style.opacity = '0';
+        section.style.transform = 'translateY(30px)';
+        section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(section);
+    });
+
+    // Ensure sections already visible or jumped to via hash never stay hidden
+    revealVisibleOrPassedSections();
+    window.addEventListener('scroll', revealVisibleOrPassedSections, { passive: true });
+    window.addEventListener('hashchange', () => setTimeout(revealVisibleOrPassedSections, 100));
+    window.addEventListener('load', revealVisibleOrPassedSections);
+}
+
+// ============================================
+// Active Navigation Link on Scroll
+// ============================================
+
+window.addEventListener('scroll', () => {
+    const sections = document.querySelectorAll('section[id]');
+    const scrollY = window.pageYOffset;
+    
+    sections.forEach(section => {
+        const sectionHeight = section.offsetHeight;
+        const sectionTop = section.offsetTop - 100;
+        const sectionId = section.getAttribute('id');
+        const navLink = document.querySelector(`.nav-link[href="#${sectionId}"]`);
+        
+        if (navLink && scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            navLink.classList.add('active');
+        }
+    });
+});
+
+// ============================================
+// Timeline Progress Animation
+// ============================================
+
+const timelineObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const progressBar = entry.target.querySelector('.timeline-progress');
+            if (progressBar) {
+                const width = progressBar.style.width;
+                progressBar.style.width = '0%';
+                setTimeout(() => {
+                    progressBar.style.width = width;
+                }, 200);
+            }
+            timelineObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.5 });
+
+const progressTimeline = document.querySelector('.progress-timeline');
+if (progressTimeline) {
+    timelineObserver.observe(progressTimeline);
+}
+
+// ============================================
+// Prevent Default on Hash Links
+// ============================================
+
+document.querySelectorAll('a[href="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+    });
+});
+
+// ============================================
+// Initialize Everything on Load
+// ============================================
+
+window.addEventListener('load', () => {
+    initTheme();
+    
+    // Add loaded class to body for animations
+    document.body.classList.add('loaded');
+    
+    // Preload images for better UX
+    const images = document.querySelectorAll('img[data-src]');
+    images.forEach(img => {
+        img.src = img.dataset.src;
+        img.removeAttribute('data-src');
+    });
+});
+
+// ============================================
+// Accessibility: Focus Management
+// ============================================
+
+// Trap focus in modal
+projectModal.addEventListener('keydown', (e) => {
+    if (!projectModal.classList.contains('active')) return;
+    
+    if (e.key === 'Tab') {
+        const focusableElements = projectModal.querySelectorAll(
+            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+        
+        if (e.shiftKey) {
+            if (document.activeElement === firstElement) {
+                lastElement.focus();
+                e.preventDefault();
+            }
+        } else {
+            if (document.activeElement === lastElement) {
+                firstElement.focus();
+                e.preventDefault();
+            }
+        }
+    }
+});
+
+// ============================================
+// Performance: Debounce Resize Events
+// ============================================
+
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
+
+window.addEventListener('resize', debounce(() => {
+    // Handle any resize-specific logic here
+    console.log('Window resized');
+}, 250));
+
+// ============================================
+// Console Message
+// ============================================
+
+console.log('%c👋 Hello there!', 'font-size: 20px; font-weight: bold; color: #0F62FE;');
+console.log('%cInterested in the code? Check out my GitHub!', 'font-size: 14px; color: #00BFA6;');
+console.log('%chttps://github.com/yourusername', 'font-size: 12px; color: #5A5A5A;');
